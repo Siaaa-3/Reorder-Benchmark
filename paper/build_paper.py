@@ -246,15 +246,12 @@ for t in INTRO:
     para(t)
 
 # ---------------------------------------------------------------- 1
-heading("1")
-heading("问题界定与被测方法")
-heading("1.1")
-heading("重排序如何影响TC核函数")
+heading("1 问题界定与被测方法")
+heading("1.1 重排序如何影响TC核函数")
 para("TC核函数通常以16行为一个行窗口，把窗口内出现过的列压缩到一起，再切成16×8的稠密块交给TC执行。块内零元也要参与计算，因此块的数量（下称TC块数）基本决定了计算量和访存量。若同一窗口内的行使用相近的列，压缩后的块就少而密；反之，块多而稀。重排序正是通过把“用相同列的行”排到同一窗口来减少TC块数。图1给出了3个矩阵在原始顺序和5种重排后的非零元密度图（颜色越亮表示该区域非零元越密），右下角数字为Acc-SpMM平衡版核函数在稠密矩阵列数为128时的加速比。可以看到：原始顺序杂乱的矩阵（图1a）经重排后呈现清晰的块对角结构，加速可达3至4倍；原始顺序已经较好的矩阵（图1b）也能通过重排进一步聚集；社交网络类矩阵（图1c）难以形成稠密块，各方法收益都很有限。")
 figure("fig1_cases", "图1 代表性矩阵在不同排序下的非零元密度分布",
        "Fig.1 Nonzero density of representative matrices under different orderings")
-heading("1.2")
-heading("被测重排方法")
+heading("1.2 被测重排方法")
 rt = pd.read_csv(D / "reorder/reorder_time_summary.csv").set_index("method")
 def _rt(m):
     v = rt.loc[m, "median_ms"]
@@ -272,19 +269,15 @@ table3(
     widths=[2.1, 2.4, 4.2, 2.2, 2.6, 2.4],
     note="注：重排耗时为300个矩阵上的中位数，包含读入矩阵后到输出置换向量为止的全部时间。",
 )
-para("表1列出了被测的5种重排方法。它们都输出一个置换向量，并以“行列同时置换”的方式作用于矩阵，因此不改变矩阵的谱性质和算子的计算结果。前4种来自近两年的公开工作，原本用于TC核函数或稀疏矩阵乘稀疏矩阵；SpOrder-CSG是作者团队实现的GPU端轻量方法，本文把它作为普通被测对象，参数均取默认值。5种方法的重排耗时跨越近4个数量级：SpOrder-CSG和Clusterwise的中位耗时在0.3 s以内，而ACC、DTC-TCA和Groot需要1至3 min，最慢的单个矩阵接近1 h。基准同时实现了随机、度数排序、RCM、AMD、ND、SlashBurn[23]、图划分等8种经典方法的接口，其全量对比将另文报告。")
+para("表1列出了被测的5种重排方法。它们都输出一个置换向量，并以“行列同时置换”的方式作用于矩阵，因此不改变矩阵的谱性质和算子的计算结果。前4种来自近两年的公开工作，原本用于TC核函数或稀疏矩阵乘稀疏矩阵；SpOrder-CSG是作者团队实现的GPU端轻量方法，本文把它作为普通被测对象，参数均取默认值。5种方法的重排耗时跨越近4个数量级：SpOrder-CSG和Clusterwise的中位耗时在0.3 s以内，而ACC、DTC-TCA和Groot需要1至3 min，最慢的单个矩阵接近1 h。基准同时实现了随机、度数排序、RCM、AMD、ND、SlashBurn[20]、图划分等8种经典方法的接口，其全量对比将另文报告。")
 
 # ---------------------------------------------------------------- 2
-heading("2")
-heading("评测基准设计")
-heading("2.1")
-heading("统一的数据与重排接口")
+heading("2 评测基准设计")
+heading("2.1 统一的数据与重排接口")
 para("Reorder-Bench由4个相互独立的组件构成。（1）矩阵与特征组件把公开矩阵转为结构与数值分离的压缩格式，以“矩阵名、重排方法、参数哈希”三元组唯一标识一个矩阵变体，重排后只保存置换向量、读取时再合成矩阵，避免为每种排序复制一份矩阵；它还提供带宽、轮廓、行长基尼系数、TC块数、窗口列数和列重用距离等20余项结构指标。（2）重排组件把各方法统一封装为“输入压缩稀疏行（compressed sparse row，CSR）矩阵、输出置换向量”的接口，参数写入统一的方法目录并据此生成哈希，保证同一组参数的结果可追溯、可复用；每次重排在独立子进程中运行并设置超时，记录墙钟耗时。（3）算子组件以“源码内置加薄封装”的方式接入第三方核函数，把预处理和计算分开，只用GPU事件计时计算阶段。（4）分析组件把时间、重排耗时和结构指标合并，计算下文的各项指标。接入一个新方法或新核函数只需编写一个薄封装。")
-heading("2.2")
-heading("计时协议与评价指标")
+heading("2.2 计时协议与评价指标")
 para("所有核函数先预热30次，再连续执行100次取平均。加速比定义为同一核函数、同一稠密列数下原始矩阵与重排后矩阵的单次耗时之比，大于1表示变快。胜率是加速比大于1的情形所占比例。为衡量开销，本文定义**回本调用次数**为重排耗时除以每次调用节省的时间，即调用多少次之后节省的时间才能抵消重排耗时；若重排后变慢则记为无穷大。进一步地，给定调用次数，把“重排耗时加上该次数乘以单次耗时”作为总耗时，在原始顺序和5种重排中取最小者，统计各排序成为最优的比例，称为**总耗时最优占比**。这一指标把“快多少”和“值不值”放进同一张图中。")
-heading("2.3")
-heading("实验平台与数据集")
+heading("2.3 实验平台与数据集")
 info = pd.read_csv(D / "datasets/min60_matrix_info.csv")
 g = info.groupby("category")
 cat_rows = []
@@ -294,21 +287,18 @@ for cat, zh in [("scientific_computing", "科学与工程计算\nScientific comp
                      f"{x.nnz.min()/1e6:.1f}～{x.nnz.max()/1e6:.1f}", f"{x.nnz.median()/1e6:.2f}", f"{x.nnz_per_row.median():.1f}"])
 cat_rows.append(["合计\nTotal", len(info), info.kind.nunique(), f"{info.rows.min()/1e4:.1f}～{info.rows.max()/1e4:.0f}",
                  f"{info.nnz.min()/1e6:.1f}～{info.nnz.max()/1e6:.1f}", f"{info.nnz.median()/1e6:.2f}", f"{info.nnz_per_row.median():.1f}"])
-para("实验在NVIDIA GH200 480GB超级芯片上完成，其GPU为Hopper架构（96 GB高带宽显存），中央处理器为72核Arm Neoverse V2；软件环境为CUDA 12.4和PyTorch 2.4。矩阵取自SuiteSparse公开矩阵集[20]：先选出非零元不少于100万的方阵，再保留5种重排方法都能在1 h内完成的矩阵，共300个，统计见表2。SpMM核函数包括厂商库cuSPARSE[22]和5个TC核函数（Acc-SpMM及其负载均衡版本、DTC-SpMM、FlashSparse、Voltrix），稠密矩阵列数取32、64、128、256和512；SpMV核函数包括cuSPARSE的3种算法和基于TC的DASP。SpMM共300×5×6×5＝45 000组，SpMV共6 000组，覆盖率均为100%。")
+para("实验在NVIDIA GH200 480GB超级芯片上完成，其GPU为Hopper架构（96 GB高带宽显存），中央处理器为72核Arm Neoverse V2；软件环境为CUDA 12.4和PyTorch 2.4。矩阵取自SuiteSparse公开矩阵集[21]：先选出非零元不少于100万的方阵，再保留5种重排方法都能在1 h内完成的矩阵，共300个，统计见表2。SpMM核函数包括厂商库cuSPARSE[22]和5个TC核函数（Acc-SpMM及其负载均衡版本、DTC-SpMM、FlashSparse、Voltrix，图中负载均衡版本记为Acc-SpMM-B），稠密矩阵列数取32、64、128、256和512；SpMV核函数包括cuSPARSE的3种算法和基于TC的DASP。SpMM共300×5×6×5＝45 000组，SpMV共6 000组，覆盖率均为100%。")
 table3(["类别\nCategory", "矩阵数\nCount", "应用领域数\nDomains", "行数/万\nRows/10⁴", "非零元数/百万\nNonzeros/10⁶", "非零元中位数/百万\nMedian nnz/10⁶", "平均行长中位数\nMedian nnz per row"],
        cat_rows, "表2 测试矩阵集统计", "Table 2 Statistics of the matrix collection", widths=[3.0, 1.4, 1.8, 2.0, 2.4, 2.6, 2.6])
 
 # ---------------------------------------------------------------- 3 results
 sm = pd.read_csv(D / "spmm/spmm_summary_by_method.csv").set_index("reorder_method")
 sv = pd.read_csv(D / "spmv/spmv_summary_by_method.csv").set_index("reorder_method")
-heading("3")
-heading("结果与分析")
-heading("3.1")
-heading("重排后算子普遍变快但幅度有限")
+heading("3 结果与分析")
+heading("3.1 重排后算子普遍变快但幅度有限")
 para("图2a给出每种方法在每个核函数上的几何平均加速比和胜率。总体而言，重排能让SpMM变快，但幅度不大：ACC、DTC-TCA、Clusterwise和SpOrder-CSG的几何平均加速比分别为1.18、1.14、1.13和1.09倍，胜率均在76%至79%之间；Groot为0.98倍，约38%的情形变慢超过5%。核函数之间的差异更明显：5个TC核函数的平均加速比为1.09至1.15倍，而cuSPARSE只有1.02倍，说明按块计算的核函数对非零元排列更敏感。图2b的累积分布显示，加速比集中在1至1.5倍之间，少数矩阵可达4倍以上，同时每种方法都存在明显变慢的矩阵，因此“总体加速”并不意味着“对每个矩阵都有益”。")
 figure("fig2_speedup", "图2 SpMM加速比总览", "Fig.2 Overview of SpMM speedup")
-heading("3.2")
-heading("加速最高的方法回本最慢")
+heading("3.2 加速最高的方法回本最慢")
 para("只看加速比会忽略重排的代价。图3a把每个矩阵的重排耗时与其在TC核函数上的平均加速比画在一起：5种方法的加速中心都在约1.0至1.2倍之间，但耗时中心从约0.03 s跨到约200 s。图3b给出回本调用次数的累积分布。SpOrder-CSG和Clusterwise的中位回本次数约为1.5×10³和7.6×10³次，ACC、Groot和DTC-TCA则分别需要约1.2×10⁶、3.6×10⁶和3.9×10⁶次，相差约3个数量级。以GCN训练常见的200轮为参照，只有SpOrder-CSG能在约13%的情形内回本，Clusterwise不到1%；调用1万次时，SpOrder-CSG和Clusterwise分别有63%和45%的情形回本，而ACC、DTC-TCA和Groot几乎都无法回本。表3汇总了两类算子的主要指标。")
 figure("fig3_cost_benefit", "图3 重排开销与收益", "Fig.3 Reordering cost versus benefit")
 def _be(v):
@@ -323,25 +313,20 @@ table3(["方法\nMethod", "SpMM几何平均\n加速比/倍", "SpMM\n胜率/%", "
        rows3, "表3 各重排方法在SpMM与SpMV上的收益与回本次数", "Table 3 Benefit and break-even calls of each method on SpMM and SpMV",
        widths=[2.1, 2.0, 1.5, 2.0, 2.1, 2.0, 1.5, 2.1],
        note="注：回本次数只统计变快的情形；SpMM含6个核函数和5种列数，SpMV含4个核函数。")
-heading("3.3")
-heading("调用规模决定最优选择")
+heading("3.3 调用规模决定最优选择")
 para("图4把收益和开销合在一起，回答“调用N次时应该用哪种排序”。对SpMM，调用100次时92%的情形以不重排为最优，1 000次时仍有65%；调用次数达到1万至10万次时，SpOrder-CSG和Clusterwise成为最常见的最优选择，合计占69%至85%；只有在调用1 000万次以上时，加速最高的ACC才成为占比最大的最优选择（约30%）。SpMV的格局更偏向不重排：调用1万次时84%的情形仍以原始顺序最优，重型方法几乎从未胜出。这说明“选哪种重排”首先取决于这个矩阵要被用多少次，而不是哪种方法的加速比最高。")
 figure("fig4_best_vs_calls", "图4 不同调用次数下总耗时最优的排序占比", "Fig.4 Share of orderings that minimize total time versus number of calls")
-heading("3.4")
-heading("TC块数的减少解释了加速来源")
+heading("3.4 TC块数的减少解释了加速来源")
 para("为解释加速从何而来，本文对原始矩阵和5种重排后的全部1 800个矩阵变体计算了结构指标，并与加速比做Spearman秩相关分析。如图5a所示，重排后TC块数与原始TC块数之比和加速比几乎落在一条直线上：块数减少一半，加速约为2倍；块数增加，则相应变慢。图5b显示，在所有TC核函数上，TC块数比值与加速比的相关系数为−0.74至−0.91，窗口列数与之相当；传统的带宽和轮廓指标相关性只有−0.30至−0.57。即使对cuSPARSE，TC块数比值的相关系数也达到−0.69，说明行窗口内列的复用是这类矩阵的共同瓶颈。从各方法看，ACC、DTC-TCA、Clusterwise、SpOrder-CSG和Groot使TC块数的几何平均分别降至原来的0.75、0.77、0.81、0.85和0.95倍，与其加速比排序一致。")
 figure("fig5_structure", "图5 结构指标变化与加速比的关系", "Fig.5 Relationship between structural change and speedup")
-heading("3.5")
-heading("端到端应用中开销往往大于收益")
+heading("3.5 端到端应用中开销往往大于收益")
 para(f"为把回本次数落到真实场景，本文在60个图上测量了两类应用的总耗时（含重排、置换和核函数预处理）。GCN训练200轮的结果见图6a：除Groot外，各方法使每轮训练耗时的几何平均加速1.02至1.15倍，但计入重排开销后，只有SpOrder-CSG大致持平（{N['csg_lo']:.3f}至{N['csg_hi']:.3f}倍，在{N['csg_fast_lo']:.0f}%至{N['csg_fast_hi']:.0f}%的图上变快，中位回本轮数为{N['csg_be_lo']:.0f}至{N['csg_be_hi']:.0f}轮）；Clusterwise为{N['cw_lo']:.2f}至{N['cw_hi']:.2f}倍；ACC、DTC-TCA和Groot的端到端加速比都不超过{N['heavy_max']:.2f}倍，即总耗时增加了50倍以上。PageRank迭代100次的情况更不利（图6b）：使用cuSPARSE时单次迭代可加速{N['pr_iter_lo']:.2f}至{N['pr_iter_hi']:.2f}倍，但最快的SpOrder-CSG端到端也只有{N['pr_csg']:.2f}倍，需要约{N['pr_csg_be']/1e4:.1f}万次迭代才能回本；改用基于TC的DASP时，单次迭代在重排后反而慢约5%，端到端比值也都低于1。需要说明的是，部分低精度TC核函数在不同排序下的训练损失存在最多约7%的差异，这是浮点累加顺序变化所致，并非计算错误。")
 figure("fig6_e2e", "图6 GCN训练与PageRank的端到端加速比", "Fig.6 End-to-end speedup of GCN training and PageRank")
-heading("3.6")
-heading("稠密列数和算子类型的影响")
+heading("3.6 稠密列数和算子类型的影响")
 para("稠密矩阵列数对结论影响不大（图7a）：列数为32至256时各方法的相对排序保持不变，总体几何平均加速比稳定在1.10至1.11倍；列数为512时略降到1.08倍，这是因为列数越大，稠密矩阵的读取越占主导，非零元排列带来的差异被摊薄。")
 para("SpMV的收益则普遍小于SpMM（表3）：5种方法的几何平均加速比为0.95至1.05倍，总体仅1.02倍，4个核函数之间差异也很小。图7b比较同一矩阵在两类算子上的加速比（均用cuSPARSE），两者的秩相关系数为0.46，且在SpMM上变快的矩阵，其SpMV加速幅度大多更小。原因在于SpMV每个非零元只参与一次乘加，向量访问的局部性改善带来的收益有限；而SpMM中每个非零元要与稠密矩阵的一整行相乘，排列方式影响的是整行数据的复用。因此，SpMM上得出的“值得重排”结论不能直接推广到SpMV。")
 figure("fig7_dim_spmv", "图7 稠密矩阵列数及算子类型对加速比的影响", "Fig.7 Effect of dense width and operator type on speedup")
-heading("3.7")
-heading("测量稳定性")
+heading("3.7 测量稳定性")
 rows5 = []
 kn = {"cusparse-spmm": "cuSPARSE", "acc-spmm": "Acc-SpMM", "acc-spmm-balance": "Acc-SpMM平衡版", "dtc-spmm": "DTC-SpMM",
       "flashsparse": "FlashSparse", "voltrix": "Voltrix", "cusparse-spmv": "cuSPARSE默认", "cusparse-spmv-alg1": "cuSPARSE算法1",
@@ -352,18 +337,15 @@ para(f"为确认上述差异不是测量噪声，本文随机抽取30个矩阵�
 table3(["算子\nOperator", "核函数\nKernel", "变异系数中位数/%\nMedian CV/%", "变异系数90分位/%\nCV P90/%", "变异系数低于2%占比/%\nShare CV<2%/%"],
        rows5, "表4 重复测量的变异系数", "Table 4 Coefficient of variation over repeated runs", widths=[1.8, 3.2, 3.0, 3.0, 3.4])
 
-heading("3.8")
-heading("参数敏感性")
+heading("3.8 参数敏感性")
 para("表1中各方法均使用默认参数。为检验结论是否依赖参数选择，本文整理了已有的参数扫描数据（图8）。SpOrder-CSG在候选邻居数、过采样倍数和分段大小的24组组合下，于300个矩阵上的几何平均加速比为0.99至1.10倍，重排耗时中位数为17至83 ms；默认参数（自动分段）的加速比为1.09倍、耗时25 ms，位于收益与耗时权衡的前沿附近，加速比最高的组合只多出约1%，耗时却为默认值的2.3倍。在矩阵DD上，DTC-TCA的16组参数使TC块数降至原来的0.78至0.92，耗时在82至216 s之间变化，耗时更长并不意味着块数更少；Groot的5组近邻数设置则都使TC块数增加约50%。可见参数主要改变开销，而不改变收益的量级，调参不会改变第3.2节“回本次数相差数个数量级”的结论。")
 figure("fig8_sensitivity", "图8 重排参数对开销与收益的影响", "Fig.8 Effect of reordering parameters on cost and benefit")
 
 # ---------------------------------------------------------------- 4 discussion
 dt = pd.read_csv(D / "selection/decision_table.csv").set_index("leaf")
-heading("4")
-heading("选型规则与建议")
-heading("4.1")
-heading("只依赖原始矩阵特征的选型规则")
-para("实际使用时，人们希望在重排之前就判断它是否有益。本文以“5种方法中最好者在5个TC核函数上的几何平均加速比不低于1.05倍”作为“重排有益”的标准（300个矩阵中占82%），只用原始矩阵的6项特征训练深度为2的决策树。单特征分析表明，归一化列重用距离（列重用距离除以非零元数和行数）和TC块填充率最具区分力，曲线下面积均为0.80，归一化带宽为0.78，矩阵规模几乎无区分力。决策树在5折20次重复交叉验证中的准确率为0.866，高于全判“有益”的基线0.817。图9画出了由两条阈值划分的3个区域，表5给出各区域在不同调用规模下的推荐。")
+heading("4 选型规则与建议")
+heading("4.1 只依赖原始矩阵特征的选型规则")
+para("实际使用时，人们希望在重排之前就判断它是否有益。本文以“5种方法中最好者在5个TC核函数上的几何平均加速比不低于1.05倍”作为“重排有益”的标准（300个矩阵中占82%），只用原始矩阵的6项特征训练深度为2的决策树。单特征分析表明，归一化列重用距离（列重用距离除以非零元数和行数）和TC块填充率最具区分力，受试者工作特征曲线下面积（area under the curve，AUC）均为0.80，归一化带宽为0.78，矩阵规模几乎无区分力。决策树在5折20次重复交叉验证中的准确率为0.866，高于全判“有益”的基线0.817。图9画出了由两条阈值划分的3个区域，表5给出各区域在不同调用规模下的推荐。")
 figure("fig9_decision", "图9 基于原始矩阵特征的选型区域", "Fig.9 Decision regions based on features of the original matrix", width_cm=11.5)
 lab = {"ORIGIN": "不重排", "sporder-csg": "SpOrder-CSG", "clusterwise-hier": "Clusterwise", "acc": "ACC"}
 rows6 = []
@@ -377,16 +359,13 @@ table3(["区域\nRegion", "判定条件（归一化）\nRule (normalized)", "矩
        rows6, "表5 分区域、分调用规模的重排推荐", "Table 5 Recommended ordering by region and call count",
        widths=[1.2, 4.0, 1.3, 1.6, 1.8, 2.2, 2.3, 2.3],
        note="注：括号内为该排序在该区域所有核函数与列数组合中成为总耗时最优的比例。")
-heading("4.2")
-heading("对不同使用者的建议")
+heading("4.2 对不同使用者的建议")
 para("（1）对应用开发者：先估计同一矩阵会被调用多少次。若只有几百次（如一次性求解、少量训练轮次），默认不重排；若在1万至100万次之间（如多轮训练、长时间迭代），优先选用SpOrder-CSG或Clusterwise这类亚秒级方法；只有在矩阵结构固定、需调用千万次以上（如线上推理服务反复使用同一张图）时，才值得使用ACC等重型方法，并应把置换结果缓存复用。（2）对核函数与库开发者：TC块数和窗口列数是比带宽更直接的优化目标，可以在库中把它们作为是否触发重排的快速判据，必要时内置轻量重排。（3）对重排方法研究者：评测时应同时报告重排耗时和回本次数，并说明是否计入预处理和格式转换；在GPU上并行化重排过程（如SpOrder-CSG）是缩短回本周期最有效的手段。")
-heading("4.3")
-heading("局限性")
+heading("4.3 局限性")
 para("本文实验只在一种GPU平台上完成，其他架构上的绝对数值可能不同，但“收益幅度有限而开销差别巨大”这一结论主要来自数量级差异，预计具有一定普适性。被测方法均使用默认参数，针对单个矩阵调参可能带来更高收益，但也会进一步增加开销。经典重排方法的接口已经实现并完成了耗时验证，全量对比数据将随基准一同发布。")
 
 # ---------------------------------------------------------------- 5 conclusion
-heading("5")
-heading("结论与展望")
+heading("5 结论与展望")
 para("本文构建了统一的稀疏矩阵重排序评测基准，在300个矩阵、10个GPU核函数和两类应用上系统评估了5种近期重排方法。结果表明：重排能使TC核函数上的SpMM平均快约10%至18%，但对SpMV的作用很小；各方法回本所需调用次数相差约3个数量级，调用次数有限时不重排往往最优；TC块数的减少是加速的主要来源，并可据此在重排前预判收益。未来工作包括：在更多GPU架构和中央处理器平台上扩展测量；把经典方法和更多新方法纳入全量对比；探索在核函数内部融合轻量重排，以及根据矩阵特征和调用规模自动选择排序的机制。")
 
 heading("利益冲突声明")
@@ -416,10 +395,9 @@ REFS = [
     "ISLAM A A R, XU H, DAI D, et al. Improving SpGEMM performance through matrix reordering and cluster-wise computation[EB/OL]. arXiv: 2507.21253, 2025.",
     "BALAJI V, LUCIA B. When is graph reordering an optimization? Studying the effect of lightweight graph reordering across applications and input graphs[C]//2018 IEEE International Symposium on Workload Characterization. Raleigh: IEEE, 2018: 203-214.",
     "TROTTER J D, EKMEKÇIBAŞI S, LANGGUTH J, et al. Bringing order to sparsity: a sparse matrix reordering study on multicore CPUs[C]//Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis. Denver: ACM, 2023.",
-    "DAVIS T A, HU Y F. The University of Florida sparse matrix collection[J]. ACM Transactions on Mathematical Software, 2011, 38(1): 1-25.",
-    "WANG Y K, FENG B Y, WANG Z H, et al. TC-GNN: bridging sparse GNN computation and dense Tensor Cores on GPUs[C]//2023 USENIX Annual Technical Conference. Boston: USENIX Association, 2023: 149-164.",
-    "NVIDIA Corporation. cuSPARSE library documentation[EB/OL]. [2026-10-14]. https://docs.nvidia.com/cuda/cusparse/.",
     "LIM Y, KANG U, FALOUTSOS C. SlashBurn: graph compression and mining beyond caveman communities[J]. IEEE Transactions on Knowledge and Data Engineering, 2014, 26(12): 3077-3089.",
+    "DAVIS T A, HU Y F. The University of Florida sparse matrix collection[J]. ACM Transactions on Mathematical Software, 2011, 38(1): 1-25.",
+    "NVIDIA Corporation. cuSPARSE library documentation[EB/OL]. [2026-10-14]. https://docs.nvidia.com/cuda/cusparse/.",
 ]
 for i, r in enumerate(REFS, 1):
     p = para(f"[{i}] ", CAP_PT, indent=False, line=1.15)
