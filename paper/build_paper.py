@@ -333,7 +333,7 @@ para("为解释加速从何而来，本文对原始矩阵和5种重排后的全�
 figure("fig5_structure", "图5 结构指标变化与加速比的关系", "Fig.5 Relationship between structural change and speedup")
 heading("3.5")
 heading("端到端应用中开销往往大于收益")
-para(f"为把回本次数落到真实场景，本文在60个图上测量了两类应用的总耗时（含重排、置换和核函数预处理）。GCN训练200轮的结果见图6a：除Groot外，各方法使每轮训练耗时的几何平均加速1.02至1.15倍，但计入重排开销后，只有SpOrder-CSG大致持平（{N['csg_lo']:.3f}至{N['csg_hi']:.3f}倍，在{N['csg_fast_lo']:.0f}%至{N['csg_fast_hi']:.0f}%的图上变快，中位回本轮数为{N['csg_be_lo']:.0f}至{N['csg_be_hi']:.0f}轮）；Clusterwise为{N['cw_lo']:.2f}至{N['cw_hi']:.2f}倍；ACC、DTC-TCA和Groot的端到端加速比都不超过{N['heavy_max']:.2f}倍，即总耗时增加了50倍以上。PageRank迭代100次的情况更不利（图6b）：单次迭代可加速{N['pr_iter_lo']:.2f}至{N['pr_iter_hi']:.2f}倍，但最快的SpOrder-CSG端到端也只有{N['pr_csg']:.2f}倍，需要约{N['pr_csg_be']/1e4:.1f}万次迭代才能回本。需要说明的是，部分低精度TC核函数在不同排序下的训练损失存在最多约7%的差异，这是浮点累加顺序变化所致，并非计算错误。")
+para(f"为把回本次数落到真实场景，本文在60个图上测量了两类应用的总耗时（含重排、置换和核函数预处理）。GCN训练200轮的结果见图6a：除Groot外，各方法使每轮训练耗时的几何平均加速1.02至1.15倍，但计入重排开销后，只有SpOrder-CSG大致持平（{N['csg_lo']:.3f}至{N['csg_hi']:.3f}倍，在{N['csg_fast_lo']:.0f}%至{N['csg_fast_hi']:.0f}%的图上变快，中位回本轮数为{N['csg_be_lo']:.0f}至{N['csg_be_hi']:.0f}轮）；Clusterwise为{N['cw_lo']:.2f}至{N['cw_hi']:.2f}倍；ACC、DTC-TCA和Groot的端到端加速比都不超过{N['heavy_max']:.2f}倍，即总耗时增加了50倍以上。PageRank迭代100次的情况更不利（图6b）：使用cuSPARSE时单次迭代可加速{N['pr_iter_lo']:.2f}至{N['pr_iter_hi']:.2f}倍，但最快的SpOrder-CSG端到端也只有{N['pr_csg']:.2f}倍，需要约{N['pr_csg_be']/1e4:.1f}万次迭代才能回本；改用基于TC的DASP时，单次迭代在重排后反而慢约5%，端到端比值也都低于1。需要说明的是，部分低精度TC核函数在不同排序下的训练损失存在最多约7%的差异，这是浮点累加顺序变化所致，并非计算错误。")
 figure("fig6_e2e", "图6 GCN训练与PageRank的端到端加速比", "Fig.6 End-to-end speedup of GCN training and PageRank")
 heading("3.6")
 heading("稠密列数和算子类型的影响")
