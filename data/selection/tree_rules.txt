@@ -1,0 +1,7 @@
+|--- reuse_norm <= 0.001
+|   |--- class: 0
+|--- reuse_norm >  0.001
+|   |--- bandwidth_norm <= 0.029
+|   |   |--- class: 1
+|   |--- bandwidth_norm >  0.029
+|   |   |--- class: 1

@@ -1,0 +1,7 @@
+feature,name_zh,auc,auc_abs,direction
+reuse_norm,归一化复用距离,0.8003710575139147,0.8003710575139147,higher→helps
+tc_fill_rate,Tensor Core 块填充率,0.20408163265306126,0.7959183673469388,lower→helps
+bandwidth_norm,归一化带宽,0.7816326530612246,0.7816326530612246,higher→helps
+row_len_gini,行长基尼系数,0.7142857142857144,0.7142857142857144,higher→helps
+log10_rows,规模(log10 行数),0.4418552875695734,0.5581447124304266,lower→helps
+nnz_per_row,平均每行非零元,0.4448979591836735,0.5551020408163265,lower→helps
