@@ -1,1 +1,1 @@
-
+method,kind,n_matrices,speedup_gm,speedup_gm_tc,speedup_gm_cusparse,win_rate,loss_rate_5pct,reorder_ms_median,breakeven_median_finite,paid_off_within_1e4

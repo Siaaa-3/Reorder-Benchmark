@@ -14,8 +14,8 @@ from collect import D, MIN60, P, SPMM_K, gm, out
 
 CLASSIC = ["random", "degree", "rcm", "gray", "amd", "gp", "slashburn", "nd"]
 MODERN = ["acc", "dtc-tca", "groot-py", "clusterwise-hier", "sporder-csg"]
-# RCM results before the SparseBase fix (reordering-bench e7c2d36) are invalid.
-RCM_FIXED_AT = "2026-10-15T02:00"
+# RCM results before the SparseBase fix (reordering-bench e7c2d36) are invalid; timestamps are UTC.
+RCM_FIXED_AT = "2026-10-14T18:00"
 TC_K = SPMM_K[1:]
 
 
@@ -67,7 +67,9 @@ def classic_spmm(rt):
                          reorder_ms_median=g.drop_duplicates("matrix").reorder_time_ms.median(),
                          breakeven_median_finite=be[np.isfinite(be)].median(),
                          paid_off_within_1e4=(be <= 1e4).mean()))
-    out(pd.DataFrame(rows), "classic", "classic_vs_modern_n128.csv")
+    cols = ["method", "kind", "n_matrices", "speedup_gm", "speedup_gm_tc", "speedup_gm_cusparse", "win_rate",
+            "loss_rate_5pct", "reorder_ms_median", "breakeven_median_finite", "paid_off_within_1e4"]
+    out(pd.DataFrame(rows, columns=cols), "classic", "classic_vs_modern_n128.csv")
     k = x.groupby(["reorder_method", "kernel"]).speedup.apply(gm).unstack()
     out(k.reset_index(), "classic", "classic_vs_modern_n128_by_kernel.csv")
     return x
