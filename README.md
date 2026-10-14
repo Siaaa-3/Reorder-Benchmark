@@ -10,7 +10,7 @@
 |---|---|
 | 矩阵集 | min60：SuiteSparse 300 个矩阵（`data/datasets/min60.txt`）；GCN/PageRank 端到端用其中 60 个图（`graph_set.txt`） |
 | 重排方法（论文主表） | acc `5c9e3da11c1e`、dtc-tca `48301ddacf3a`、groot-py `94e0ab87c116`、clusterwise-hier `d4e368685f0d`、sporder-csg `a609629886c6`；基线 ORIGIN |
-| 经典方法 | RCM/AMD/degree/gray/slashburn/nd/gp/random 仅实现接口，cora 冒烟通过（`data/reorder/classic_interface_smoke_cora.csv`），未跑全量 |
+| 经典方法 | RCM/AMD/degree/gray/slashburn/nd/gp/random：min60 重排与 SpMM（N=128）补跑中，见第 3 节 |
 | SpMM kernel | cusparse-spmm, acc-spmm, acc-spmm-balance, dtc-spmm, flashsparse, voltrix；dense 宽度 32/64/128/256/512；warmup 30，计时 100 次 |
 | SpMV kernel | cusparse-spmv(默认/alg1/alg2), dasp-f64；TileSpMV 在 Hopper 上不稳定未纳入 |
 | 加速比 | ORIGIN 时间 / 重排后时间（同 kernel、同宽度） |
@@ -43,7 +43,7 @@
 - `spmm_vs_spmv_by_method.csv`：同一重排在 SpMM 与 SpMV 上收益对比（跨算子迁移性）。
 
 ### data/structure — 结构指标（解释"为什么快"）
-- 【TODO，见第 3 节】`structure_metrics_min60.csv`：min60 × {ORIGIN+5 方法} 的全部结构指标（spmatkit `STRUCTURE_METRIC_COLUMNS`：带宽、profile、TC 块填充率、行长 Gini 等）。
+- `structure_metrics_min60.csv`：min60 × {ORIGIN+5 方法} 的全部结构指标（spmatkit `STRUCTURE_METRIC_COLUMNS`：带宽、profile、TC 块填充率、行长 Gini 等）。
 - `structure_ratio_vs_origin_min60.csv`, `structure_ratio_summary.csv`：相对 ORIGIN 的比值。
 - `structure_speedup_correlation.csv`：结构指标变化与各 kernel 加速比的 Spearman 相关。
 - `quality_metrics*.csv`, `quality_ratios.csv`, `table_quality*.csv`：rebuttal 阶段的 pillars/tc_blocks/bandwidth/profile/log_gap 质量表（历史版本，保留对照）。
@@ -54,13 +54,13 @@
 
 ### data/e2e — 端到端应用
 - `e2e_gcn_dtc_voltrix.csv`：GCN（dtc-spmm/voltrix，rebuttal 已有）。
-- 【TODO，见第 3 节】`e2e_gcn_more_kernels.csv`：GCN 扩展到 acc-spmm/acc-spmm-balance/flashsparse/cusparse-spmm。
+- `e2e_gcn_more_kernels.csv`：GCN 扩展到 acc-spmm/acc-spmm-balance/flashsparse/cusparse-spmm。
 - `e2e_gcn_all_derived.csv`, `e2e_gcn_summary.csv`：合并后按 200 epoch 计入重排+置换+预处理的端到端加速比、回本比例。
 - `perm_time_sporder.csv`：GPU 置换耗时。
-- 【TODO，见第 3 节】`e2e_pagerank.csv`, `e2e_pagerank_derived.csv`, `e2e_pagerank_summary.csv`：PageRank（d=0.85，100 次迭代，cusparse-spmv/dasp-f64）端到端。
+- `e2e_pagerank.csv`, `e2e_pagerank_derived.csv`, `e2e_pagerank_summary.csv`：PageRank（d=0.85，100 次迭代，cusparse-spmv/dasp-f64）端到端。
 
 ### data/stability — 测量稳定性
-- 【TODO，见第 3 节】`stability_set.txt`：随机抽取 30 矩阵（seed 0）。
+- `stability_set.txt`：随机抽取 30 矩阵（seed 0）。
 - `spmm_rep{1..5}.csv`, `spmv_rep{1..5}.csv`：重复 5 次的原始结果（SpMM 宽度 128，ORIGIN 与 sporder-csg）。
 - `{spmm,spmv}_cv_per_case.csv`, `{kind}_speedup_variation.csv`, `stability_summary.csv`：变异系数与加速比波动。
 
@@ -75,22 +75,23 @@
 
 ### data/rebuttal_tables — rebuttal 阶段已用表格（原样保留，供对照）
 
-## 3. TODO（未完成数据）
+## 3. 补充实验状态与 TODO
 
 已完成（2026-10-15）：SpMM（300 矩阵 × 5 方法 × 6 kernel × 5 宽度 = 45000 组）与 SpMV（300 × 5 × 4 = 6000 组）全部 100% 覆盖，见 `spmm_coverage.csv` / `spmv_coverage.csv`。
 其中 65 个矩阵的 ORIGIN dim=32（acc-spmm/dtc-spmm/flashsparse/voltrix）原为 warmup=1/iterations=1 的冒烟记录，已用 `--mode force` 按正式口径重跑（`logs/origin32_fix.log`）；SpMV 中 sporder-csg 已按论文 hash `a609629886c6` 全量重跑（旧 hash d19e/dc54 结果不参与汇总）。
 
-以下项目尚未产出完整数据，相关文件为部分结果或尚不存在。
+其余补充实验状态（2026-10-15 更新）：
 
-| 项目 | 现状 | 补跑方式 | 是否依赖硬件 |
-|---|---|---|---|
-| 结构指标全量（min60 × ORIGIN+5 方法，共 1800 项） | `structure_metrics_min60.csv` 仅 66 行（14 个矩阵），单项约 100–500 s | `python scripts/structure_metrics.py --out data/structure/structure_metrics_min60.csv --jobs 24`（断点续跑），完成后重跑 `collect.py` | 否，任意 CPU 机器 |
-| GCN 端到端扩展 kernel（acc-spmm/acc-spmm-balance/flashsparse/cusparse-spmm） | 未跑；现有仅 dtc-spmm/voltrix（`e2e_gcn_dtc_voltrix.csv`） | `bash scripts/run_gpu_pipeline.sh e2e_gcn` | 是 |
-| PageRank 端到端（cusparse-spmv/dasp-f64） | 未跑；`e2e/e2e_pagerank.py` 已实现 | `bash scripts/run_gpu_pipeline.sh e2e_pagerank` | 是 |
-| 测量稳定性（30 矩阵 × 5 次） | 未跑 | `bash scripts/run_gpu_pipeline.sh stability` | 是 |
-| 经典基线（RCM/AMD/degree/gray/slashburn/nd/gp/random） | 仅接口 + cora 冒烟 | `reordering-bench/scripts/run_bench.py` | 重排在 CPU；SpMM/SpMV 需 GPU |
-| 第二硬件平台 | 未做 | 在新 GPU 上重跑 backfill 脚本 | 是 |
-| acc / clusterwise-hier 参数敏感性 | 未做（csg、dtc-tca、groot 已有） | — | 是 |
+| 项目 | 状态 | 数据 / 说明 |
+|---|---|---|
+| 结构指标全量（min60 × ORIGIN+5 方法） | 已完成，1800 行 0 错误 | `structure/structure_metrics_min60.csv`；`reuse_distance` 改用 Fenwick 树实现（`scripts/fast_reuse.py`，与 spmatkit 原实现数值一致） |
+| 选型规则 | 已完成 | `selection/feature_auc.csv`、`tree_cv.csv`、`tree_rules.txt`、`decision_table.csv`（`scripts/selection_rules.py`） |
+| GCN 端到端（6 kernel × 6 排序 × 60 图） | 已完成 | `e2e/e2e_gcn_*.csv`；低精度 TC kernel 在不同排序下 final_loss 最多相差约 7%（累加顺序变化），非错误 |
+| PageRank 端到端（cusparse-spmv / dasp-f64） | 已完成 | `e2e/e2e_pagerank*.csv`；DASP 输出为内部行序，脚本已用 `order_rid` 还原后重跑（旧结果见 `logs/e2e_pagerank_dasp_unpermuted_bug.csv`） |
+| 测量稳定性（30 矩阵 × 5 次） | 已完成 | `stability/`；SpMM CV 中位数 0.2%–0.7%，SpMV 约 2% |
+| 参数敏感性 | 已出图 | `paper/figures/fig8_sensitivity.*`（csg 24 组 × 300 矩阵；dtc-tca/groot 为单矩阵 DD 扫描）；acc / clusterwise 未扫描 |
+| 经典基线（random/degree/rcm/gray/amd/gp/slashburn/nd） | 进行中 | 重排保存：`reordering-bench/scripts/run_bench.py --dataset min60 ... --mode save`（`logs/classic_reorder.log`）；SpMM（N=128，6 kernel）随就绪矩阵补跑：`scripts/run_classic_spmm.sh`（`logs/classic_spmm.log`）。已修复两处导致“很慢”的问题：子进程超时封装的管道死锁（reordering-bench `2eba072`）、SparseBase RCM 的奇数阶非法置换与非对称输入下的二次复杂度（`e7c2d36`） |
+| 第二硬件平台 | 未做 | 在新 GPU 上重跑 backfill 脚本 |
 
 注：在新机器上跑 GPU 项目时，换平台后需同时重跑 ORIGIN 基线，不可与本目录的 GH200 数据混用。
 
@@ -104,5 +105,10 @@
 | `e2e/e2e_gcn.py`, `e2e/e2e_pagerank.py`, `e2e/analyze_e2e.py` | 端到端实现（GCN 复用自 rebuttal） |
 | `case_heatmaps.py` | 案例密度网格与热力图 |
 | `collect.py` | 从各工程结果库汇总、派生上述全部 CSV（可重复执行） |
+| `selection_rules.py`, `fast_reuse.py` | 选型规则（AUC、决策树交叉验证、决策表）；快速列重用距离 |
+| `run_classic_spmm.sh`, `rerun_pagerank_dasp.sh` | 经典方法 SpMM 分批补跑；DASP PageRank 重跑 |
+| `autosave.sh` | 每 30 min 自动 commit + push |
+
+论文：`paper/make_figures.py`（全部图，300 dpi PNG/JPG，中英双语坐标）、`paper/build_paper.py`（按《数据与计算发展前沿》投稿指南生成 `paper/Reorder-Benchmark_manuscript.docx`，表中数字直接读取 data/）。
 
 Python 环境：`/cnic/work/lis/local/miniconda3_h200/envs/reorder-spmm-bench`。
