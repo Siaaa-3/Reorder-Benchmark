@@ -1,0 +1,4 @@
+timestamp,matrix,reorder_method,params_json,env_json,reorder_hash,reorder_time_ms,reorder_prep_ms,reorder_perm_trans_ms,spmm_orig_ms,spmm_reord_ms,spmm_reduction_ms,spmm_feature_dim,spmm_method,spmm_warmup,spmm_iterations,tc_h,tc_w,tc_num_orig,tc_num_reord,amortization,success,error
+2026-07-16T14:10:59+00:00,DD,groot-py,"{""knn"":64}","{""n_jobs"":32,""omp_threads"":32}",f9eb3dcff248,205730.8987,4.6810,17.7753,0.197861,0.2205215996,-0.02266059955,64,voltrix,10,30,16,8,130006,208138,inf,1,
+2026-07-16T14:14:55+00:00,DD,groot-py,"{""knn"":128}","{""n_jobs"":32,""omp_threads"":32}",94e0ab87c116,427483.6520,4.8525,18.6548,0.197861,0.2158410668,-0.01798006684,64,voltrix,10,30,16,8,130006,196802,inf,1,
+2026-07-16T14:22:32+00:00,DD,groot-py,"{""knn"":256}","{""n_jobs"":32,""omp_threads"":32}",878d4d37d25e,664740.1031,4.6191,15.5848,0.197861,0.2236736,-0.02581259996,64,voltrix,10,30,16,8,130006,199467,inf,1,

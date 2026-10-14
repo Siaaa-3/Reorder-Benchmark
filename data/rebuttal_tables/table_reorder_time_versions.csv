@@ -1,0 +1,11 @@
+version,method,n,median_ms,geomean_ms,ratio_of_geomeans_x,per_matrix_median_x,per_matrix_geomean_x,ratio_of_medians_x
+earlier: each method on its own completed matrices (475),sporder-csg,469,68.2,83.7,,,,
+earlier: each method on its own completed matrices (475),clusterwise-hier,406,394.6,491.2,5.9,,,
+earlier: each method on its own completed matrices (475),acc,375,93894.2,115742.5,1383.2,,,
+earlier: each method on its own completed matrices (475),dtc-tca,374,173621.3,225202.4,2691.3,,,
+earlier: each method on its own completed matrices (475),groot-py,314,193726.2,189302.5,2262.3,,,
+final: common set F (294),sporder-csg,294,23.8,32.2,,,,
+final: common set F (294),clusterwise-hier,294,201.5,203.9,,5.5,6.3,8.5
+final: common set F (294),acc,294,50758.5,49303.2,,1719.4,1531.0,2135.1
+final: common set F (294),dtc-tca,294,124473.0,132396.7,,4106.6,4111.2,5235.8
+final: common set F (294),groot-py,294,189766.1,177964.3,,6321.9,5526.1,7982.3

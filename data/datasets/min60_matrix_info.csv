@@ -1,0 +1,301 @@
+matrix,id,group,kind,category,rows,cols,nnz,nnz_per_row,is_symmetric,psym,nsym,in_graph_set
+144,2517,DIMACS10,undirected graph,graph,144649,144649,2148786,14.855174,1,1.0,1.0,True
+2cubes_sphere,1919,Um,electromagnetics problem,scientific_computing,101492,101492,1647264,16.230481,1,1.0,1.0,False
+3dtube,803,Rothberg,computational fluid dynamics problem,scientific_computing,45330,45330,3213618,70.893845,1,1.0,1.0,False
+598a,2518,DIMACS10,undirected graph,graph,110971,110971,1483868,13.371674,1,1.0,1.0,True
+ASIC_320ks,1418,Sandia,circuit simulation problem,scientific_computing,321671,321671,1316085,4.091401,1,1.0,0.289109,False
+ASIC_680ks,1420,Sandia,circuit simulation problem,scientific_computing,682712,682712,1693767,2.480939,1,1.0,0.005802,False
+BenElechi1,1850,BenElechi,2D/3D problem,scientific_computing,245874,245874,13150496,53.484695,1,1.0,1.0,False
+CO,1349,PARSEC,theoretical/quantum chemistry problem,scientific_computing,221119,221119,7666057,34.669373,1,1.0,1.0,False
+CoupCons3D,2647,Janna,structural problem,scientific_computing,416800,416800,17277420,41.452543,1,1.0,0.008882,False
+CurlCurl_1,2570,Bodendiek,model reduction problem,scientific_computing,226451,226451,2472071,10.916582,1,1.0,1.0,False
+CurlCurl_2,2571,Bodendiek,model reduction problem,scientific_computing,806529,806529,8921789,11.061957,1,1.0,1.0,False
+CurlCurl_3,2572,Bodendiek,model reduction problem,scientific_computing,1219574,1219574,13544618,11.106024,1,1.0,1.0,False
+Dubcova2,1848,UTEP,2D/3D problem,scientific_computing,65025,65025,1030225,15.843522,1,1.0,1.0,False
+Dubcova3,1849,UTEP,2D/3D problem,scientific_computing,146689,146689,3636643,24.791518,1,1.0,1.0,False
+F1,1411,Koutsovasilis,structural problem,scientific_computing,343791,343791,26837113,78.062291,1,1.0,1.0,False
+F2,1861,Koutsovasilis,structural problem,scientific_computing,71505,71505,5294285,74.040766,1,1.0,1.0,False
+FEM_3D_thermal2,1852,Botonakis,thermal problem,scientific_computing,147900,147900,3489300,23.592292,1,1.0,0.950208,False
+Fault_639,2543,Janna,structural problem,scientific_computing,638802,638802,27245944,42.651626,1,1.0,1.0,False
+G3_circuit,1421,AMD,circuit simulation problem,scientific_computing,1585478,1585478,7660826,4.831872,1,1.0,1.0,False
+G_n_pin_pout,2574,DIMACS10,random undirected graph,graph,100000,100000,1002396,10.02396,1,1.0,1.0,True
+Ga10As10H30,1350,PARSEC,theoretical/quantum chemistry problem,scientific_computing,113081,113081,6115633,54.081879,1,1.0,1.0,False
+Ga19As19H42,1351,PARSEC,theoretical/quantum chemistry problem,scientific_computing,133123,133123,8884839,66.741577,1,1.0,1.0,False
+Ga3As3H12,1352,PARSEC,theoretical/quantum chemistry problem,scientific_computing,61349,61349,5970947,97.327536,1,1.0,1.0,False
+Ga41As41H72,1353,PARSEC,theoretical/quantum chemistry problem,scientific_computing,268096,268096,18488476,68.962148,1,1.0,1.0,False
+GaAsH6,1354,PARSEC,theoretical/quantum chemistry problem,scientific_computing,61349,61349,3381809,55.12411,1,1.0,1.0,False
+Ge87H76,1355,PARSEC,theoretical/quantum chemistry problem,scientific_computing,112985,112985,7892195,69.851706,1,1.0,1.0,False
+Ge99H100,1356,PARSEC,theoretical/quantum chemistry problem,scientific_computing,112985,112985,8451395,74.801036,1,1.0,1.0,False
+Goodwin_054,2823,Goodwin,computational fluid dynamics,scientific_computing,32510,32510,1030878,31.709566,0,0.980468,0.065379,False
+Goodwin_071,2824,Goodwin,computational fluid dynamics,scientific_computing,56021,56021,1797934,32.093929,0,0.984931,0.065568,False
+Goodwin_095,2825,Goodwin,computational fluid dynamics,scientific_computing,100037,100037,3226066,32.248728,0,0.988093,0.064436,False
+Goodwin_127,2826,Goodwin,computational fluid dynamics,scientific_computing,178437,178437,5778545,32.384231,0,0.9902,0.06589,False
+H2O,1357,PARSEC,theoretical/quantum chemistry problem,scientific_computing,67024,67024,2216736,33.073765,1,1.0,1.0,False
+Hamrle3,1201,Hamrle,circuit simulation problem,scientific_computing,1447360,1447360,5514242,3.809862,0,3e-06,0.0,False
+Hardesty1,2831,Hardesty,computer graphics/vision problem,scientific_computing,938905,938905,12143314,12.933485,1,1.0,1.0,False
+Lin,1213,Lin,structural problem,scientific_computing,256000,256000,1766400,6.9,1,1.0,1.0,False
+Linux_call_graph,2654,Sorensen,directed weighted graph,graph,324085,324085,1208908,3.730219,0,0.000632,0.000613,False
+ML_Laplace,2648,Janna,structural problem,scientific_computing,377002,377002,27582698,73.163267,1,1.0,0.0,False
+NACA0015,2580,DIMACS10,undirected graph,graph,1039183,1039183,6229636,5.994744,1,1.0,1.0,True
+PFlow_742,2661,Janna,2D/3D problem,scientific_computing,742793,742793,37138461,49.998399,1,1.0,1.0,False
+PR02R,2336,Fluorem,computational fluid dynamics problem,scientific_computing,161070,161070,8185136,50.81726,0,0.947649,0.00017,False
+RM07R,2337,Fluorem,computational fluid dynamics problem,scientific_computing,381689,381689,37464962,98.155729,0,0.926167,4e-06,False
+Raj1,1863,Rajat,circuit simulation problem,scientific_computing,263743,263743,1300261,4.93003,0,0.998586,0.576209,False
+Si34H36,1361,PARSEC,theoretical/quantum chemistry problem,scientific_computing,97569,97569,5156379,52.848538,1,1.0,1.0,False
+Si41Ge41H72,1362,PARSEC,theoretical/quantum chemistry problem,scientific_computing,185639,185639,15011265,80.862669,1,1.0,1.0,False
+Si87H76,1364,PARSEC,theoretical/quantum chemistry problem,scientific_computing,240369,240369,10661631,44.355266,1,1.0,1.0,False
+SiO,1368,PARSEC,theoretical/quantum chemistry problem,scientific_computing,33401,33401,1317655,39.449567,1,1.0,1.0,False
+SiO2,1367,PARSEC,theoretical/quantum chemistry problem,scientific_computing,155331,155331,11283503,72.641668,1,1.0,1.0,False
+Spielman_k100,2894,FlowIPM22,undirected weighted graph,graph,338402,338402,1025404,3.030136,1,1.0,1.0,True
+Spielman_k200,2895,FlowIPM22,undirected weighted graph,graph,2686802,2686802,8100804,3.015036,1,1.0,1.0,True
+Stanford,979,Kamvar,directed graph,graph,281903,281903,2312497,8.203166,0,0.276637,0.276637,False
+TEM152078,2812,Guettel,electromagnetics problem,scientific_computing,152078,152078,6459326,42.47377,1,1.0,1.0,False
+TEM181302,2813,Guettel,electromagnetics problem,scientific_computing,181302,181302,7839010,43.237306,1,1.0,1.0,False
+TSOPF_FS_b162_c3,2222,TSOPF,power network problem,scientific_computing,30798,30798,1801300,58.487564,1,1.0,1.0,False
+TSOPF_FS_b162_c4,2223,TSOPF,power network problem,scientific_computing,40798,40798,2398220,58.782783,1,1.0,1.0,False
+TSOPF_RS_b300_c1,2237,TSOPF,power network problem,scientific_computing,14538,14538,1474325,101.411817,0,0.010343,0.000351,False
+TSOPF_RS_b300_c2,2238,TSOPF,power network problem,scientific_computing,28338,28338,2943887,103.884784,0,0.009912,0.000176,False
+Zd_Jac2,1338,VanVelzen,chemical process simulation problem,scientific_computing,22835,22835,1642407,71.924984,0,0.00025,0.0,False
+Zd_Jac3,1340,VanVelzen,chemical process simulation problem,scientific_computing,22835,22835,1915726,83.894285,0,0.000261,0.0,False
+Zd_Jac6,1342,VanVelzen,chemical process simulation problem,scientific_computing,22835,22835,1711557,74.95323,0,0.000216,0.0,False
+af_0_k101,1580,Schenk_AFE,structural problem,scientific_computing,503625,503625,17550675,34.848697,1,1.0,1.0,False
+af_1_k101,1581,Schenk_AFE,structural problem,scientific_computing,503625,503625,17550675,34.848697,1,1.0,1.0,False
+af_2_k101,1582,Schenk_AFE,structural problem,scientific_computing,503625,503625,17550675,34.848697,1,1.0,1.0,False
+af_3_k101,1583,Schenk_AFE,structural problem,scientific_computing,503625,503625,17550675,34.848697,1,1.0,1.0,False
+af_4_k101,1584,Schenk_AFE,structural problem,scientific_computing,503625,503625,17550675,34.848697,1,1.0,1.0,False
+af_5_k101,1585,Schenk_AFE,structural problem,scientific_computing,503625,503625,17550675,34.848697,1,1.0,1.0,False
+af_shell1,940,Schenk_AFE,structural problem sequence,scientific_computing,504855,504855,17562051,34.786327,1,1.0,1.0,False
+af_shell2,941,Schenk_AFE,subsequent structural problem,scientific_computing,504855,504855,17562051,34.786327,1,1.0,1.0,False
+af_shell3,942,Schenk_AFE,subsequent structural problem,scientific_computing,504855,504855,17562051,34.786327,1,1.0,1.0,False
+af_shell4,943,Schenk_AFE,subsequent structural problem,scientific_computing,504855,504855,17562051,34.786327,1,1.0,1.0,False
+af_shell5,944,Schenk_AFE,subsequent structural problem,scientific_computing,504855,504855,17579155,34.820206,1,1.0,1.0,False
+af_shell6,945,Schenk_AFE,subsequent structural problem,scientific_computing,504855,504855,17579155,34.820206,1,1.0,1.0,False
+af_shell7,946,Schenk_AFE,subsequent structural problem,scientific_computing,504855,504855,17579155,34.820206,1,1.0,1.0,False
+af_shell8,947,Schenk_AFE,subsequent structural problem,scientific_computing,504855,504855,17579155,34.820206,1,1.0,1.0,False
+af_shell9,948,Schenk_AFE,subsequent structural problem,scientific_computing,504855,504855,17588845,34.839399,1,1.0,1.0,False
+al2010,2583,DIMACS10,undirected weighted graph,graph,252266,252266,1230482,4.877716,1,1.0,1.0,True
+amazon-2008,2445,LAW,directed graph,graph,735323,735323,5158388,7.015132,0,0.633886,0.633886,False
+amazon0302,2304,SNAP,directed graph,graph,262111,262111,1234877,4.711275,0,0.542702,0.542702,False
+amazon0312,2305,SNAP,directed graph,graph,400727,400727,3200440,7.986584,0,0.531534,0.531534,False
+amazon0505,2306,SNAP,directed graph,graph,410236,410236,3356824,8.182666,0,0.54658,0.54658,False
+amazon0601,2307,SNAP,directed graph,graph,403394,403394,3387388,8.39722,0,0.55735,0.55735,False
+apache2,1423,GHS_psdef,structural problem,scientific_computing,715176,715176,4817870,6.736621,1,1.0,1.0,False
+appu,811,Simon,directed weighted random graph,graph,14000,14000,1853104,132.364571,1,1.0,0.942975,True
+auto,2519,DIMACS10,undirected graph,graph,448695,448695,6629222,14.77445,1,1.0,1.0,True
+av41092,827,Vavasis,2D/3D problem,scientific_computing,41092,41092,1683902,40.978828,0,0.000936,0.0,False
+az2010,2585,DIMACS10,undirected weighted graph,graph,241666,241666,1196094,4.949368,1,1.0,1.0,True
+barrier2-1,964,Schenk_ISEI,semiconductor device problem sequence,scientific_computing,113076,113076,2129496,18.832431,1,1.0,0.197221,False
+barrier2-10,961,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,115625,115625,2158759,18.670348,1,1.0,0.198933,False
+barrier2-11,962,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,115625,115625,2158759,18.670348,1,1.0,0.198881,False
+barrier2-12,963,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,115625,115625,2158759,18.670348,1,1.0,0.198362,False
+barrier2-2,965,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,113076,113076,2129496,18.832431,1,1.0,0.197164,False
+barrier2-3,966,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,113076,113076,2129496,18.832431,1,1.0,0.198036,False
+barrier2-4,967,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,113076,113076,2129496,18.832431,1,1.0,0.189249,False
+barrier2-9,968,Schenk_ISEI,semiconductor device problem sequence,scientific_computing,115625,115625,2158759,18.670348,1,1.0,0.203604,False
+bbmat,812,Simon,computational fluid dynamics problem,scientific_computing,38744,38744,1771722,45.728939,0,0.529536,0.000585,False
+bcsstk30,52,HB,structural problem,scientific_computing,28924,28924,2043492,70.650394,1,1.0,1.0,False
+bcsstk31,53,HB,structural problem,scientific_computing,35588,35588,1181416,33.197033,1,1.0,1.0,False
+bcsstk32,54,HB,structural problem,scientific_computing,44609,44609,2014701,45.163554,1,1.0,1.0,False
+bcsstk35,340,Boeing,structural problem,scientific_computing,30237,30237,1450163,47.959884,1,1.0,1.0,False
+bcsstk36,341,Boeing,structural problem,scientific_computing,23052,23052,1143140,49.589623,1,1.0,1.0,False
+bcsstk37,342,Boeing,structural problem,scientific_computing,25503,25503,1140977,44.738933,1,1.0,1.0,False
+bcsstk39,846,Boeing,structural problem,scientific_computing,46772,46772,2060662,44.057599,1,1.0,1.0,False
+belgium_osm,2510,DIMACS10,undirected graph,graph,1441295,1441295,3099940,2.150802,1,1.0,1.0,True
+bmw3_2,1219,GHS_indef,structural problem,scientific_computing,227362,227362,11288630,49.650469,1,1.0,1.0,False
+bmw7st_1,1253,GHS_psdef,structural problem,scientific_computing,141347,141347,7318399,51.776118,1,1.0,1.0,False
+bmwcra_1,1254,GHS_psdef,structural problem,scientific_computing,148770,148770,10641602,71.530564,1,1.0,1.0,False
+boneS01,1454,Oberwolfach,model reduction problem,scientific_computing,127224,127224,5516602,43.361331,1,1.0,1.0,False
+c-big,1579,Schenk_IBMNA,optimization problem,scientific_computing,345241,345241,2340859,6.780362,1,1.0,1.0,False
+ca2010,2586,DIMACS10,undirected weighted graph,graph,710145,710145,3489366,4.913597,1,1.0,1.0,True
+cage12,913,vanHeukelum,directed weighted graph,graph,130228,130228,2032536,15.607519,1,1.0,0.193512,True
+caidaRouterLevel,2456,DIMACS10,undirected graph,graph,192244,192244,1218132,6.336385,1,1.0,1.0,True
+cant,2375,Williams,2D/3D problem,scientific_computing,62451,62451,4007383,64.168436,1,1.0,1.0,False
+case39,2136,QY,power network problem sequence,scientific_computing,40216,40216,1042160,25.914064,1,1.0,1.0,False
+cfd1,804,Rothberg,computational fluid dynamics problem,scientific_computing,70656,70656,1825580,25.837579,1,1.0,1.0,False
+cfd2,805,Rothberg,computational fluid dynamics problem,scientific_computing,123440,123440,3085406,24.995188,1,1.0,1.0,False
+citationCiteseer,2460,DIMACS10,undirected graph,graph,268495,268495,2313294,8.615781,1,1.0,1.0,True
+coAuthorsCiteseer,2461,DIMACS10,undirected graph,graph,227320,227320,1628268,7.162889,1,1.0,1.0,True
+coAuthorsDBLP,2462,DIMACS10,undirected graph,graph,299067,299067,1955352,6.538174,1,1.0,1.0,True
+com-Amazon,2778,SNAP,undirected graph with communities,graph,334863,334863,1851744,5.529855,1,1.0,1.0,True
+com-DBLP,2779,SNAP,undirected graph with communities,graph,317080,317080,2099732,6.622089,1,1.0,1.0,True
+consph,2374,Williams,2D/3D problem,scientific_computing,83334,83334,6010480,72.125183,1,1.0,1.0,False
+cop20k_A,2378,Williams,2D/3D problem,scientific_computing,121192,121192,2624331,21.654325,1,1.0,1.0,False
+crankseg_1,1257,GHS_psdef,structural problem,scientific_computing,52804,52804,10614210,201.011476,1,1.0,1.0,False
+crankseg_2,1258,GHS_psdef,structural problem,scientific_computing,63838,63838,14148858,221.636925,1,1.0,1.0,False
+crashbasis,1858,QLi,optimization problem,scientific_computing,160000,160000,1750416,10.9401,0,0.550301,0.000244,False
+crystk03,352,Boeing,materials problem,scientific_computing,24696,24696,1751178,70.909378,1,1.0,1.0,False
+ct20stif,356,Boeing,structural problem,scientific_computing,52329,52329,2600295,49.69128,1,1.0,1.0,False
+d_pretok,1231,GHS_indef,2D/3D problem,scientific_computing,182730,182730,1641672,8.984141,1,1.0,1.0,False
+darcy003,1232,GHS_indef,2D/3D problem,scientific_computing,389874,389874,2097566,5.380113,1,1.0,1.0,False
+dawson5,1233,GHS_indef,structural problem,scientific_computing,51537,51537,1010777,19.612647,1,1.0,1.0,False
+dblp-2010,2448,LAW,undirected graph,graph,326186,326186,1615400,4.952389,1,1.0,1.0,True
+debr,2439,AG-Monien,undirected graph sequence,graph,1048576,1048576,4194298,3.999994,1,1.0,1.0,True
+delaunay_n18,2473,DIMACS10,undirected graph,graph,262144,262144,1572792,5.999725,1,1.0,1.0,True
+delaunay_n19,2474,DIMACS10,undirected graph,graph,524288,524288,3145646,5.999844,1,1.0,1.0,True
+delaunay_n20,2475,DIMACS10,undirected graph,graph,1048576,1048576,6291372,5.99992,1,1.0,1.0,True
+delaunay_n21,2476,DIMACS10,undirected graph,graph,2097152,2097152,12582816,5.999954,1,1.0,1.0,True
+denormal,1892,Castrillon,counter-example problem,scientific_computing,89400,89400,1156224,12.933154,1,1.0,1.0,False
+ecology1,1882,McRae,2D/3D problem,scientific_computing,1000000,1000000,4996000,4.996,1,1.0,1.0,False
+ecology2,1883,McRae,2D/3D problem,scientific_computing,999999,999999,4995991,4.995996,1,1.0,1.0,False
+engine,1910,TKK,structural problem,scientific_computing,143571,143571,4706073,32.778716,1,1.0,1.0,False
+ex11,409,FIDAP,computational fluid dynamics problem,scientific_computing,16614,16614,1096948,66.025521,1,1.0,0.999998,False
+fcondp2,1260,DNVS,structural problem,scientific_computing,201822,201822,11294316,55.961768,1,1.0,1.0,False
+fe_rotor,2526,DIMACS10,undirected graph,graph,99617,99617,1324862,13.299557,1,1.0,1.0,True
+filter3D,1431,Oberwolfach,model reduction problem,scientific_computing,106437,106437,2707179,25.434567,1,1.0,1.0,False
+fl2010,2590,DIMACS10,undirected weighted graph,graph,484481,484481,2346294,4.842902,1,1.0,1.0,True
+fullb,1264,DNVS,structural problem,scientific_computing,199187,199187,11708077,58.779323,1,1.0,1.0,False
+ga2010,2591,DIMACS10,undirected weighted graph,graph,291086,291086,1418056,4.871605,1,1.0,1.0,True
+gas_sensor,1434,Oberwolfach,model reduction problem,scientific_computing,66917,66917,1703365,25.454892,1,1.0,1.0,False
+gearbox,806,Rothberg,structural problem,scientific_computing,153746,153746,9080404,59.061075,1,1.0,1.0,False
+gsm_106857,2329,Dziekonski,electromagnetics problem,scientific_computing,589446,589446,21758924,36.914194,1,1.0,1.0,False
+gupta1,536,Gupta,optimization problem,scientific_computing,31802,31802,2164210,68.052638,1,1.0,1.0,False
+gupta2,537,Gupta,optimization problem,scientific_computing,62064,62064,4248286,68.450084,1,1.0,1.0,False
+gyro,1435,Oberwolfach,model reduction problem,scientific_computing,17361,17361,1021159,58.819135,1,1.0,1.0,False
+halfb,1265,DNVS,structural problem,scientific_computing,224617,224617,12387821,55.150861,1,1.0,1.0,False
+helm2d03,1236,GHS_indef,2D/3D problem,scientific_computing,392257,392257,2741935,6.990149,1,1.0,1.0,False
+hood,1266,GHS_psdef,structural problem,scientific_computing,220542,220542,9895422,44.868651,1,1.0,1.0,False
+hvdc2,1875,HVDC,power network problem,scientific_computing,189860,189860,1339638,7.055925,0,0.988596,0.063234,False
+ia2010,2593,DIMACS10,undirected weighted graph,graph,216007,216007,1021170,4.727486,1,1.0,1.0,True
+ifiss_mat,2830,Embree,computational fluid dynamics,scientific_computing,96307,96307,3599932,37.379754,1,1.0,0.284512,False
+il2010,2595,DIMACS10,undirected weighted graph,graph,451554,451554,2164464,4.793367,1,1.0,1.0,True
+imagesensor,2836,VLSI,semiconductor device problem,scientific_computing,118758,118758,1446396,12.179356,1,1.0,0.282618,False
+in2010,2596,DIMACS10,undirected weighted graph,graph,267071,267071,1281716,4.799158,1,1.0,1.0,True
+inline_1,1267,GHS_psdef,structural problem,scientific_computing,503712,503712,36816170,73.089722,1,1.0,1.0,False
+invextr1_new,1642,POLYFLOW,computational fluid dynamics problem,scientific_computing,30412,30412,1793881,58.985959,0,0.971442,0.721349,False
+kron_g500-logn16,2489,DIMACS10,undirected multigraph,graph,65536,65536,4912469,74.958328,1,1.0,1.0,True
+ks2010,2597,DIMACS10,undirected weighted graph,graph,238600,238600,1121798,4.701584,1,1.0,1.0,True
+laminar_duct3D,1399,Raju,computational fluid dynamics problem,scientific_computing,67173,67173,3788857,56.404463,0,0.902291,0.551839,False
+language,982,Tromble,directed weighted graph,graph,399130,399130,1216334,3.047463,0,0.057902,0.0,False
+largebasis,1893,QLi,optimization problem,scientific_computing,440020,440020,5240084,11.908741,1,1.0,0.0,False
+lhr71,750,Mallya,chemical process simulation problem,scientific_computing,70304,70304,1494006,21.250654,0,0.001513,0.000155,False
+lhr71c,751,Mallya,chemical process simulation problem,scientific_computing,70304,70304,1528092,21.735492,0,0.001513,5e-06,False
+li,732,Li,electromagnetics problem,scientific_computing,22695,22695,1215181,53.543996,1,1.0,0.868567,False
+loc-Gowalla,2788,SNAP,undirected graph,graph,196591,196591,1900654,9.668062,1,1.0,1.0,True
+m14b,2529,DIMACS10,undirected graph,graph,214765,214765,3358036,15.635862,1,1.0,1.0,True
+m_t1,1269,DNVS,structural problem,scientific_computing,97578,97578,9753570,99.95665,1,1.0,1.0,False
+mac_econ_fwd500,2376,Williams,economic problem,scientific_computing,206500,206500,1273389,6.166533,0,0.059957,0.005599,False
+majorbasis,1859,QLi,optimization problem,scientific_computing,160000,160000,1750416,10.9401,0,0.550301,0.000238,False
+marine1,2849,Martin,chemical oceanography problem,scientific_computing,400320,400320,6226538,15.553902,0,0.922267,0.0,False
+matrix_9,959,Schenk_IBMSDS,semiconductor device problem,scientific_computing,103430,103430,1205518,11.6554,0,0.99665,0.174483,False
+mc2depi,2377,Williams,2D/3D problem,scientific_computing,525825,525825,2100225,3.994152,0,0.0,0.0,False
+mi2010,2603,DIMACS10,undirected weighted graph,graph,329885,329885,1578090,4.783758,1,1.0,1.0,True
+mixtank_new,1643,POLYFLOW,computational fluid dynamics problem,scientific_computing,29957,29957,1990919,66.459225,1,1.0,0.989091,False
+mn2010,2604,DIMACS10,undirected weighted graph,graph,259777,259777,1227102,4.723675,1,1.0,1.0,True
+mo2010,2605,DIMACS10,undirected weighted graph,graph,343565,343565,1656568,4.821702,1,1.0,1.0,True
+mosfet2,2837,VLSI,semiconductor device problem,scientific_computing,46994,46994,1013062,21.557263,1,1.0,0.179737,False
+msc23052,362,Boeing,structural problem,scientific_computing,23052,23052,1142686,49.569929,1,1.0,1.0,False
+msdoor,1644,INPRO,structural problem,scientific_computing,415863,415863,19173163,46.104518,1,1.0,1.0,False
+nasasrb,761,Nasa,structural problem,scientific_computing,54870,54870,2677324,48.793949,1,1.0,1.0,False
+nc2010,2608,DIMACS10,undirected weighted graph,graph,288987,288987,1416620,4.90202,1,1.0,1.0,True
+nd24k,939,ND,2D/3D problem,scientific_computing,72000,72000,28715634,398.82825,1,1.0,1.0,False
+net100,1386,Andrianov,optimization problem,scientific_computing,29920,29920,2033200,67.954545,1,1.0,1.0,False
+net125,1387,Andrianov,optimization problem,scientific_computing,36720,36720,2577200,70.185185,1,1.0,1.0,False
+net150,1388,Andrianov,optimization problem,scientific_computing,43520,43520,3121200,71.71875,1,1.0,1.0,False
+net4-1,1390,Andrianov,optimization problem,scientific_computing,88343,88343,2441727,27.639168,1,1.0,1.0,False
+net75,1392,Andrianov,optimization problem,scientific_computing,23120,23120,1489200,64.411765,1,1.0,1.0,False
+netherlands_osm,2516,DIMACS10,undirected graph,graph,2216688,2216688,4882476,2.2026,1,1.0,1.0,True
+ns3Da,925,FEMLAB,computational fluid dynamics problem,scientific_computing,20414,20414,1679599,82.27682,0,0.999983,0.0,False
+nv1,2834,VLSI,semiconductor device problem,scientific_computing,75468,75468,1635003,21.664851,1,1.0,0.213639,False
+ny2010,2615,DIMACS10,undirected weighted graph,graph,350169,350169,1709544,4.882054,1,1.0,1.0,True
+offshore,2283,Um,electromagnetics problem,scientific_computing,259789,259789,4242673,16.331226,1,1.0,1.0,False
+oh2010,2616,DIMACS10,undirected weighted graph,graph,365344,365344,1768240,4.839932,1,1.0,1.0,True
+ohne2,971,Schenk_ISEI,semiconductor device problem,scientific_computing,181343,181343,6869939,37.883673,1,1.0,0.094938,False
+oilpan,1270,GHS_psdef,structural problem,scientific_computing,73752,73752,2148558,29.1322,1,1.0,1.0,False
+ok2010,2617,DIMACS10,undirected weighted graph,graph,269118,269118,1274148,4.734533,1,1.0,1.0,True
+olafu,813,Simon,structural problem,scientific_computing,16146,16146,1015156,62.873529,1,1.0,1.0,False
+opt1,1271,GHS_psdef,structural problem,scientific_computing,15449,15449,1930655,124.969577,1,1.0,1.0,False
+pa2010,2619,DIMACS10,undirected weighted graph,graph,421545,421545,2058462,4.883137,1,1.0,1.0,True
+para-10,972,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,155924,155924,2094873,13.435218,1,1.0,0.198087,False
+para-4,973,Schenk_ISEI,semiconductor device problem,scientific_computing,153226,153226,2930882,19.127837,1,1.0,0.290022,False
+para-5,974,Schenk_ISEI,semiconductor device problem sequence,scientific_computing,155924,155924,2094873,13.435218,1,1.0,0.369259,False
+para-6,975,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,155924,155924,2094873,13.435218,1,1.0,0.369259,False
+para-7,976,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,155924,155924,2094873,13.435218,1,1.0,0.369259,False
+para-8,977,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,155924,155924,2094873,13.435218,1,1.0,0.177965,False
+para-9,978,Schenk_ISEI,subsequent semiconductor device problem,scientific_computing,155924,155924,2094873,13.435218,1,1.0,0.18106,False
+parabolic_fem,1853,Wissgott,computational fluid dynamics problem,scientific_computing,525825,525825,3674625,6.988304,1,1.0,1.0,False
+pct20stif,368,Boeing,structural problem,scientific_computing,52329,52329,2698463,51.567257,1,1.0,1.0,False
+pdb1HYS,2373,Williams,weighted undirected graph,graph,36417,36417,4344765,119.305956,1,1.0,1.0,True
+pkustk03,849,Chen,structural problem,scientific_computing,63336,63336,3130416,49.42554,1,1.0,1.0,False
+pkustk04,850,Chen,structural problem,scientific_computing,55590,55590,4218660,75.888829,1,1.0,1.0,False
+pkustk05,851,Chen,structural problem,scientific_computing,37164,37164,2205144,59.335486,1,1.0,1.0,False
+pkustk06,852,Chen,structural problem,scientific_computing,43164,43164,2571768,59.581318,1,1.0,1.0,False
+pkustk07,853,Chen,structural problem,scientific_computing,16860,16860,2418804,143.464057,1,1.0,1.0,False
+pkustk08,854,Chen,structural problem,scientific_computing,22209,22209,3226671,145.286641,1,1.0,1.0,False
+pkustk09,855,Chen,structural problem,scientific_computing,33960,33960,1583640,46.632509,1,1.0,1.0,False
+pkustk10,856,Chen,structural problem,scientific_computing,80676,80676,4308984,53.410977,1,1.0,1.0,False
+pkustk11,857,Chen,structural problem,scientific_computing,87804,87804,5217912,59.426814,1,1.0,1.0,False
+pkustk12,858,Chen,structural problem,scientific_computing,94653,94653,7512317,79.366919,1,1.0,1.0,False
+pkustk13,859,Chen,structural problem,scientific_computing,94893,94893,6616827,69.729348,1,1.0,1.0,False
+pkustk14,860,Chen,structural problem,scientific_computing,151926,151926,14836504,97.656122,1,1.0,1.0,False
+poisson3Db,928,FEMLAB,computational fluid dynamics problem,scientific_computing,85623,85623,2374949,27.737279,1,1.0,0.0,False
+power9,2838,VLSI,semiconductor device problem,scientific_computing,155376,155376,1887730,12.149431,1,1.0,0.301855,False
+pre2,285,ATandT,frequency-domain circuit simulation problem,scientific_computing,659033,659033,5834044,8.852431,0,0.331776,0.065362,False
+pwtk,369,Boeing,structural problem,scientific_computing,217918,217918,11524432,52.884259,1,1.0,1.0,False
+qa8fk,844,Cunningham,acoustics problem,scientific_computing,66127,66127,1660579,25.111966,1,1.0,1.0,False
+qa8fm,845,Cunningham,acoustics problem,scientific_computing,66127,66127,1660579,25.111966,1,1.0,1.0,False
+radiation,2839,VLSI,semiconductor device problem,scientific_computing,223104,223104,5526637,24.771573,1,1.0,0.189011,False
+raefsky3,816,Simon,computational fluid dynamics problem,scientific_computing,21200,21200,1488768,70.224906,1,1.0,0.476375,False
+raefsky4,817,Simon,structural problem,scientific_computing,19779,19779,1316789,66.575105,1,1.0,1.0,False
+rgg_n_2_17_s0,2501,DIMACS10,undirected random graph,graph,131072,131072,1457506,11.119888,1,1.0,1.0,True
+rgg_n_2_18_s0,2502,DIMACS10,undirected random graph,graph,262144,262144,3094566,11.804832,1,1.0,1.0,True
+rgg_n_2_19_s0,2503,DIMACS10,undirected random graph,graph,524288,524288,6539532,12.473167,1,1.0,1.0,True
+rgg_n_2_20_s0,2504,DIMACS10,undirected random graph,graph,1048576,1048576,13783240,13.144722,1,1.0,1.0,True
+rim,447,Goodwin,computational fluid dynamics problem,scientific_computing,22560,22560,1014951,44.988963,0,0.639064,0.0,False
+rma10,374,Bova,computational fluid dynamics problem,scientific_computing,46835,46835,2329092,49.729732,1,1.0,0.235555,False
+roadNet-CA,2317,SNAP,undirected graph,graph,1971281,1971281,5533214,2.806913,1,1.0,1.0,True
+roadNet-PA,2318,SNAP,undirected graph,graph,1090920,1090920,3083796,2.826785,1,1.0,1.0,True
+roadNet-TX,2319,SNAP,undirected graph,graph,1393383,1393383,3843320,2.758265,1,1.0,1.0,True
+s3dkq4m2,1275,GHS_psdef,structural problem,scientific_computing,90449,90449,4427725,48.952725,1,1.0,1.0,False
+s3dkt3m2,1276,GHS_psdef,structural problem,scientific_computing,90449,90449,3686223,40.754713,1,1.0,1.0,False
+s4dkt3m2,1906,TKK,structural problem,scientific_computing,90449,90449,3753461,41.498093,1,1.0,1.0,False
+ship_001,1277,DNVS,structural problem,scientific_computing,34920,34920,3896496,111.583505,1,1.0,1.0,False
+ship_003,1278,DNVS,structural problem,scientific_computing,121728,121728,3777036,31.02849,1,1.0,1.0,False
+shipsec1,1279,DNVS,structural problem,scientific_computing,140874,140874,3568176,25.328847,1,1.0,1.0,False
+shipsec5,1280,DNVS,structural problem,scientific_computing,179860,179860,4598604,25.567686,1,1.0,1.0,False
+shipsec8,1281,DNVS,structural problem,scientific_computing,114919,114919,3303553,28.746796,1,1.0,1.0,False
+sme3Db,931,FEMLAB,structural problem,scientific_computing,29067,29067,2081063,71.595383,0,0.999979,0.440637,False
+sme3Dc,932,FEMLAB,structural problem,scientific_computing,42930,42930,3148656,73.343955,0,0.999979,0.439118,False
+smt,1909,TKK,structural problem,scientific_computing,25710,25710,3749582,145.841385,1,1.0,1.0,False
+sparsine,1308,GHS_indef,structural problem,scientific_computing,50000,50000,1548988,30.97976,1,1.0,1.0,False
+srb1,1282,GHS_psdef,structural problem,scientific_computing,54924,54924,2962152,53.931833,1,1.0,1.0,False
+std1_Jac2,1334,VanVelzen,chemical process simulation problem,scientific_computing,21982,21982,1248213,56.783414,0,1.4e-05,0.0,False
+std1_Jac3,1336,VanVelzen,chemical process simulation problem,scientific_computing,21982,21982,1455374,66.207533,0,1.4e-05,0.0,False
+stomach,895,Norris,2D/3D problem,scientific_computing,213360,213360,3021648,14.162205,0,0.847491,0.0,False
+struct3,807,Rothberg,structural problem,scientific_computing,53570,53570,1173694,21.909539,1,1.0,1.0,False
+t2em,1897,CEMW,electromagnetics problem,scientific_computing,921632,921632,4590832,4.981199,0,0.998818,0.998818,False
+t3dh,1450,Oberwolfach,model reduction problem,scientific_computing,79171,79171,4352105,54.970949,1,1.0,1.0,False
+test1,2840,VLSI,semiconductor device problem,scientific_computing,392908,392908,9447535,24.045158,1,1.0,0.265154,False
+thermal2,1403,Schmid,thermal problem,scientific_computing,1228045,1228045,8580313,6.98697,1,1.0,1.0,False
+thermomech_dK,2260,Botonakis,thermal problem,scientific_computing,204316,204316,2846228,13.930519,1,1.0,0.665273,False
+thermomech_dM,2259,Botonakis,thermal problem,scientific_computing,204316,204316,1423116,6.965269,1,1.0,1.0,False
+thread,1283,DNVS,structural problem,scientific_computing,29736,29736,4444880,149.478074,1,1.0,1.0,False
+tmt_sym,1899,CEMW,electromagnetics problem,scientific_computing,726713,726713,5080961,6.991702,1,1.0,1.0,False
+tmt_unsym,1898,CEMW,electromagnetics problem,scientific_computing,917825,917825,4584801,4.995289,1,1.0,0.0,False
+tn2010,2623,DIMACS10,undirected weighted graph,graph,240116,240116,1193966,4.972455,1,1.0,1.0,True
+torso1,896,Norris,2D/3D problem,scientific_computing,116158,116158,8516500,73.318239,0,0.424387,0.0,False
+torso2,897,Norris,2D/3D problem,scientific_computing,115967,115967,1033473,8.911785,0,0.991636,0.0,False
+torso3,898,Norris,2D/3D problem,scientific_computing,259156,259156,4429042,17.090255,0,0.951372,0.0,False
+trdheim,1284,DNVS,structural problem,scientific_computing,22098,22098,1935324,87.579147,1,1.0,1.0,False
+troll,1285,DNVS,structural problem,scientific_computing,213453,213453,11985111,56.148712,1,1.0,1.0,False
+tsyl201,1286,DNVS,structural problem,scientific_computing,20685,20685,2454957,118.682959,1,1.0,1.0,False
+turon_m,1251,GHS_indef,2D/3D problem,scientific_computing,189924,189924,1690876,8.902909,1,1.0,1.0,False
+twotone,286,ATandT,frequency-domain circuit simulation problem,scientific_computing,120750,120750,1206265,9.989772,0,0.244567,0.105854,False
+tx2010,2624,DIMACS10,undirected weighted graph,graph,914231,914231,4456272,4.874339,1,1.0,1.0,True
+uni_chimera_i1,2900,FlowIPM22,undirected weighted graph,graph,100000,100000,1100592,11.00592,1,1.0,1.0,True
+va2010,2626,DIMACS10,undirected weighted graph,graph,285762,285762,1402128,4.906629,1,1.0,1.0,True
+vanbody,1287,GHS_psdef,structural problem,scientific_computing,47072,47072,2329056,49.478586,1,1.0,1.0,False
+venkat01,820,Simon,computational fluid dynamics problem sequence,scientific_computing,62424,62424,1717792,27.518134,1,1.0,0.055429,False
+venkat25,821,Simon,subsequent computational fluid dynamics problem,scientific_computing,62424,62424,1717763,27.517669,1,1.0,0.055397,False
+venkat50,822,Simon,subsequent computational fluid dynamics problem,scientific_computing,62424,62424,1717777,27.517894,1,1.0,0.055396,False
+viscorocks,1879,Mancktelow,materials problem,scientific_computing,37762,37762,1133641,30.020682,1,1.0,0.279507,False
+vsp_bcsstk30_500sep_10in_1Kout,2633,DIMACS10,random unweighted graph,graph,58348,58348,4033156,69.122438,1,1.0,1.0,True
+vsp_finan512_scagr7-2c_rlfddd,2639,DIMACS10,random unweighted graph,graph,139752,139752,1104040,7.899994,1,1.0,1.0,True
+vsp_msc10848_300sep_100in_1Kout,2642,DIMACS10,random unweighted graph,graph,21996,21996,2442056,111.022731,1,1.0,1.0,True
+water_tank,1880,Rudnyi,computational fluid dynamics problem,scientific_computing,60740,60740,2035281,33.508084,0,0.96912,0.918007,False
+wave,2427,AG-Monien,2D/3D problem,scientific_computing,156317,156317,2118662,13.553625,1,1.0,1.0,False
+web-Google,2301,SNAP,directed graph,graph,916428,916428,5105039,5.570584,0,0.306751,0.306751,False
+web-NotreDame,2302,SNAP,directed graph,graph,325729,325729,1497134,4.596256,0,0.516536,0.516536,False
+wi2010,2629,DIMACS10,undirected weighted graph,graph,253096,253096,1209404,4.77844,1,1.0,1.0,True
+x104,1290,DNVS,structural problem,scientific_computing,108384,108384,8713602,80.395649,1,1.0,1.0,False
+xenon1,801,Ronis,materials problem,scientific_computing,48600,48600,1181120,24.302881,1,1.0,0.775813,False
+xenon2,802,Ronis,materials problem,scientific_computing,157464,157464,3866688,24.556013,1,1.0,0.775679,False

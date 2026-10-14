@@ -1,0 +1,5 @@
+kernel,n,pillars,tc_blocks,bandwidth,profile,log_gap
+voltrix,1473,0.683,0.688,0.275,0.449,0.693
+flashsparse,1473,0.734,0.732,0.367,0.471,0.703
+acc-spmm,1473,0.787,0.785,0.338,0.423,0.665
+dtc-spmm,1473,0.771,0.772,0.381,0.465,0.74

@@ -1,0 +1,33 @@
+{
+  "hash": {
+    "acc": "5c9e3da11c1e",
+    "dtc-tca": "48301ddacf3a",
+    "groot-py": "94e0ab87c116",
+    "clusterwise-hier": "d4e368685f0d",
+    "sporder-csg": "a609629886c6"
+  },
+  "spmm_kernels": [
+    "cusparse-spmm",
+    "acc-spmm",
+    "acc-spmm-balance",
+    "dtc-spmm",
+    "flashsparse",
+    "voltrix"
+  ],
+  "spmv_kernels": [
+    "cusparse-spmv",
+    "cusparse-spmv-alg1",
+    "cusparse-spmv-alg2",
+    "dasp-f64"
+  ],
+  "dims": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "warmup": 30,
+  "iterations": 100,
+  "matrices": "min60 (300)"
+}

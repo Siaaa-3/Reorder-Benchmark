@@ -1,0 +1,40 @@
+kind,n,rows_median,nnz_median
+structural problem,76,84240.0,4057578.0
+undirected weighted graph,24,290036.5,1409374.0
+2D/3D problem,21,182730.0,3021648.0
+undirected graph,21,326186.0,3083796.0
+computational fluid dynamics problem,17,46835.0,2035281.0
+theoretical/quantum chemistry problem,14,113033.0,7779126.0
+subsequent semiconductor device problem,11,115625.0,2129496.0
+optimization problem,11,62064.0,2340859.0
+electromagnetics problem,9,259789.0,4590832.0
+semiconductor device problem,9,153226.0,1887730.0
+subsequent structural problem,8,504855.0,17579155.0
+directed graph,8,402060.5,3278632.0
+model reduction problem,8,116830.5,3529642.0
+chemical process simulation problem,7,22835.0,1528092.0
+power network problem,5,30798.0,1801300.0
+circuit simulation problem,5,682712.0,1693767.0
+computational fluid dynamics,5,96307.0,3226066.0
+materials problem,4,43181.0,1466149.0
+undirected random graph,4,393216.0,4817049.0
+thermal problem,4,204316.0,3167764.0
+random unweighted graph,3,58348.0,2442056.0
+directed weighted graph,3,324085.0,1216334.0
+semiconductor device problem sequence,3,115625.0,2129496.0
+frequency-domain circuit simulation problem,2,389891.5,3520154.5
+undirected graph with communities,2,325971.5,1975738.0
+subsequent computational fluid dynamics problem,2,62424.0,1717770.0
+acoustics problem,2,66127.0,1660579.0
+structural problem sequence,1,504855.0,17562051.0
+counter-example problem,1,89400.0,1156224.0
+computer graphics/vision problem,1,938905.0,12143314.0
+computational fluid dynamics problem sequence,1,62424.0,1717792.0
+random undirected graph,1,100000.0,1002396.0
+power network problem sequence,1,40216.0,1042160.0
+undirected graph sequence,1,1048576.0,4194298.0
+directed weighted random graph,1,14000.0,1853104.0
+undirected multigraph,1,65536.0,4912469.0
+economic problem,1,206500.0,1273389.0
+chemical oceanography problem,1,400320.0,6226538.0
+weighted undirected graph,1,36417.0,4344765.0

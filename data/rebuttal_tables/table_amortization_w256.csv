@@ -1,0 +1,5 @@
+kernel,n,CG_mean,CH_mean,ratio_of_means,CH_over_CG_per_matrix_gm,Acc_over_CG_per_matrix_gm,Acc_mean,ratio_of_means_acc
+voltrix,96,486.2,2253.2,4.6,7.7,1505.3,710865.9,1462.1
+flashsparse,96,634.0,12887.9,20.3,8.6,1228.4,867714.6,1368.7
+acc-spmm,96,555.4,4675.9,8.4,8.7,1282.7,609280.8,1097.0
+dtc-spmm,96,290.0,2101.6,7.2,7.7,1356.3,1561907.7,5386.1
