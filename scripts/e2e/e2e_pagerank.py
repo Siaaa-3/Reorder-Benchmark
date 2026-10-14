@@ -59,6 +59,10 @@ def main():
                 A = sp.csr_matrix((vals, ix.cpu().numpy(), ip.cpu().numpy()), shape=(n, n))
                 t0 = time.perf_counter()
                 P = kern.prepare(A)
+                # DASP returns y in its internal row order: y_dasp[i] == y_csr[order_rid[i]].
+                rid = None
+                if hasattr(kern, "order_rid"):
+                    rid = torch.as_tensor(np.asarray(kern.order_rid(P)), dtype=torch.int64, device="cuda")
                 t_prep = sync_ms(t0)
 
                 outdeg = torch.tensor(np.asarray(A.sum(0)).ravel(), device="cuda", dtype=dt).clamp_min(1)
@@ -69,6 +73,8 @@ def main():
                 def step(x):
                     y, ms = kern.run(P, (x * inv).contiguous())
                     spmv_ms[0] += ms
+                    if rid is not None:
+                        y = torch.empty_like(y).index_copy_(0, rid, y)
                     return args.damping * y + tele
 
                 x = torch.full((n,), 1.0 / n, device="cuda", dtype=dt)
