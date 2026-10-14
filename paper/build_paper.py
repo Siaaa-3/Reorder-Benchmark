@@ -36,7 +36,9 @@ gcn = pd.read_csv(D / "e2e/e2e_gcn_summary.csv")
 st_spmm = stab[stab.kind == "spmm"]
 st_spmv = stab[stab.kind == "spmv"]
 var = pd.read_csv(D / "stability/spmm_speedup_variation.csv")
+varv = pd.read_csv(D / "stability/spmv_speedup_variation.csv")
 sign_ok = var.sign_consistent.mean()
+incons = (var[~var.sign_consistent].speedup_mean - 1).abs().max()
 csg_gcn = gcn[gcn.method == "sporder-csg"]
 cw_gcn = gcn[gcn.method == "clusterwise-hier"]
 pr_cu = pr[pr.kernel == "cusparse-spmv"].set_index("method")
@@ -45,9 +47,11 @@ pr_da = pr[pr.kernel == "dasp-f64"].set_index("method") if "dasp-f64" in set(pr.
 N = dict(
     stab_spmm_cv_lo=st_spmm.cv_median.min() * 100, stab_spmm_cv_hi=st_spmm.cv_median.max() * 100,
     stab_spmm_p90=st_spmm.cv_p90.max() * 100, stab_spmm_frac=st_spmm.frac_cv_below_2pct.min() * 100,
+    stab_spmm_frac_wo=st_spmm[st_spmm.kernel != "voltrix"].frac_cv_below_2pct.min() * 100,
     stab_spmv_cv_lo=st_spmv.cv_median.min() * 100, stab_spmv_cv_hi=st_spmv.cv_median.max() * 100,
     stab_dasp_p90=st_spmv.set_index("kernel").loc["dasp-f64", "cv_p90"] * 100,
-    sign_ok=sign_ok * 100,
+    sign_ok=sign_ok * 100, incons=incons * 100,
+    sp_std_m=var.speedup_std.median() * 100, sp_std_v=varv.speedup_std.median() * 100,
     csg_lo=csg_gcn.e2e_speedup_gm.min(), csg_hi=csg_gcn.e2e_speedup_gm.max(),
     csg_fast_lo=csg_gcn.e2e_faster_frac.min() * 100, csg_fast_hi=csg_gcn.e2e_faster_frac.max() * 100,
     csg_be_lo=csg_gcn.breakeven_median_finite.min(), csg_be_hi=csg_gcn.breakeven_median_finite.max(),
@@ -344,7 +348,7 @@ kn = {"cusparse-spmm": "cuSPARSE", "acc-spmm": "Acc-SpMM", "acc-spmm-balance": "
       "cusparse-spmv-alg2": "cuSPARSE算法2", "dasp-f64": "DASP"}
 for _, r in stab.iterrows():
     rows5.append(["SpMM" if r.kind == "spmm" else "SpMV", kn[r.kernel], f"{r.cv_median*100:.2f}", f"{r.cv_p90*100:.2f}", f"{r.frac_cv_below_2pct*100:.1f}"])
-para(f"为确认上述差异不是测量噪声，本文随机抽取30个矩阵，对原始顺序和SpOrder-CSG两种排序在全部核函数上独立重复测量5次（SpMM列数取128），计算单次耗时的变异系数（标准差与均值之比）。如表4所示，SpMM各核函数变异系数的中位数为{N['stab_spmm_cv_lo']:.2f}%至{N['stab_spmm_cv_hi']:.2f}%，至少{N['stab_spmm_frac']:.0f}%的情形低于2%；SpMV耗时更短，中位数为{N['stab_spmv_cv_lo']:.1f}%至{N['stab_spmv_cv_hi']:.1f}%，其中DASP的波动最大。5次重复中加速与减速的判断保持一致的情形占{N['sign_ok']:.1f}%。本文结论所依赖的差异（5%以上的加速、数量级上的回本差别）远大于测量波动。")
+para(f"为确认上述差异不是测量噪声，本文随机抽取30个矩阵，对原始顺序和SpOrder-CSG两种排序在全部核函数上独立重复测量5次（SpMM列数取128），计算单次耗时的变异系数（标准差与均值之比）。如表4所示，SpMM各核函数变异系数的中位数为{N['stab_spmm_cv_lo']:.1f}%至{N['stab_spmm_cv_hi']:.1f}%，除Voltrix外至少{N['stab_spmm_frac_wo']:.0f}%的情形低于2%；5次重复间加速比的标准差中位数仅为{N['sp_std_m']:.1f}%，加速与减速判断出现反复的情形，其平均加速比都在1±{N['incons']:.0f}%以内。SpMV单次耗时只有数十微秒，波动明显更大，变异系数中位数约为{N['stab_spmv_cv_lo']:.1f}%至{N['stab_spmv_cv_hi']:.1f}%，加速比标准差中位数为{N['sp_std_v']:.1f}%，因此SpMV上小于5%的差异不宜单独解读。本文的主要结论依赖的是5%以上的加速和数量级上的回本差别，远大于测量波动。")
 table3(["算子\nOperator", "核函数\nKernel", "变异系数中位数/%\nMedian CV/%", "变异系数90分位/%\nCV P90/%", "变异系数低于2%占比/%\nShare CV<2%/%"],
        rows5, "表4 重复测量的变异系数", "Table 4 Coefficient of variation over repeated runs", widths=[1.8, 3.2, 3.0, 3.0, 3.4])
 
