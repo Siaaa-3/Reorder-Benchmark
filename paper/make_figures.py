@@ -244,7 +244,7 @@ def fig_decision():
     cb.set_label("最优加速比 Best speedup (×)")
     cb.set_ticks([1, 1.5, 2, 3], labels=["1", "1.5", "2", "3"]); cb.ax.minorticks_off()
     fig.tight_layout()
-    save(fig, "fig6_decision")
+    save(fig, "fig9_decision")
 
 
 # Figure 7: end-to-end GCN training and PageRank
@@ -274,7 +274,7 @@ def fig_e2e():
     b.set_title("(b) PageRank 100次迭代\nPageRank, 100 iterations")
     b.legend(frameon=False, fontsize=6.5)
     fig.tight_layout()
-    save(fig, "fig7_e2e")
+    save(fig, "fig6_e2e")
 
 
 # Figure 8: feature width and operator type
@@ -305,7 +305,53 @@ def fig_dim_spmv():
     b.grid(alpha=0.3, lw=0.3, which="both")
     print("spearman spmm-vs-spmv:", x[["m", "v"]].corr("spearman").iloc[0, 1])
     fig.tight_layout()
-    save(fig, "fig8_dim_spmv")
+    save(fig, "fig7_dim_spmv")
+
+
+# Figure 9: parameter sensitivity (cost-benefit trade-off of parameter settings)
+def fig_sensitivity():
+    S = D / "sensitivity"
+    a = pd.read_csv(S / "csg/reorder_spmm_amortization_csg_tuning.csv")
+    lab = pd.read_csv(S / "csg/csg_tuning_stats_by_hash_spmm_dim.csv")[["reorder_hash", "k_ov_cs"]].drop_duplicates()
+    full = a.groupby("reorder_hash").matrix.nunique()
+    a = a[a.reorder_hash.isin(full[full >= 300].index)]
+    a = a[np.isfinite(a.spmm_orig_ms) & (a.spmm_reord_ms > 0)]
+    a["sp"] = a.spmm_orig_ms / a.spmm_reord_ms
+    agg = a.groupby("reorder_hash").agg(sp=("sp", gmean), rt=("reorder_time_ms", "median")).reset_index().merge(lab, on="reorder_hash")
+    agg[["k", "ov", "cs"]] = agg.k_ov_cs.str.split("/", expand=True).astype(int)
+    agg.to_csv(OUT / "fig8_csg_configs.csv", index=False)
+    fig, (l, r) = plt.subplots(1, 2, figsize=(7.2, 2.9))
+    fx = agg[agg.cs > 0]; au = agg[agg.cs == 0]
+    sc = l.scatter(fx.rt, fx.sp, c=np.log2(fx.cs), cmap="viridis", vmin=7, vmax=12, s=18 + 6 * fx.ov, edgecolor="k", lw=0.3)
+    l.scatter(au.rt, au.sp, color="lightgray", s=18 + 6 * au.ov, edgecolor="k", lw=0.3, label="自动分段 Auto chunk")
+    d = agg[agg.reorder_hash == "a609629886c6"]
+    l.scatter(d.rt, d.sp, s=150, facecolor="none", edgecolor="#d62728", lw=1.5, label="默认参数 Default")
+    l.set_xlabel("重排耗时中位数 Median reordering time (ms)"); l.set_ylabel("几何平均加速比 Geomean speedup (×)")
+    l.set_title("(a) SpOrder-CSG 24组参数（300个矩阵）\n24 SpOrder-CSG settings on 300 matrices")
+    cb = fig.colorbar(sc, ax=l, fraction=0.05, pad=0.02)
+    cb.set_ticks(np.log2([128, 256, 512, 1024, 2048, 4096]), labels=["128", "256", "512", "1024", "2048", "4096"])
+    cb.set_label("分段大小 Chunk size"); cb.ax.minorticks_off()
+    l.legend(frameon=False, loc="lower right"); l.grid(alpha=0.3, lw=0.3)
+    t = pd.read_csv(S / "dtc-tca_groot/tune_res.csv")
+    t = pd.concat([t, pd.read_csv(S / "dtc-tca_groot/reorder_bench_tca_tunning.csv")])
+    t = t[(t.success == 1) & (t.matrix == "DD")].copy()
+    t["ratio"] = t.tc_num_reord / t.tc_num_orig
+    t = t.drop_duplicates(["reorder_method", "reorder_hash", "tc_h", "tc_w"])
+    for m, mk in [("dtc-tca", "o"), ("groot-py", "s")]:
+        x = t[t.reorder_method == m]
+        r.scatter(x.reorder_time_ms / 1e3, x.ratio, s=14, marker=mk, color=MCOLOR[m], alpha=0.7, label=f"{MNAME[m]}（{len(x)}组）", lw=0)
+        dflt = x[x.reorder_hash == {"dtc-tca": "48301ddacf3a", "groot-py": "94e0ab87c116"}[m]]
+        r.scatter(dflt.reorder_time_ms / 1e3, dflt.ratio, s=110, facecolor="none", edgecolor=MCOLOR[m], lw=1.5)
+    r.axhline(1, color="k", lw=0.6, ls="--")
+    r.set_xscale("log")
+    r.set_xlabel("重排耗时 Reordering time (s)"); r.set_ylabel("TC块数比值 TC-block count ratio")
+    r.set_title("(b) DTC-TCA与Groot参数扫描（矩阵DD）\nParameter sweeps of DTC-TCA and Groot on DD")
+    r.legend(frameon=False, loc="best"); r.grid(alpha=0.3, lw=0.3)
+    fig.tight_layout()
+    save(fig, "fig8_sensitivity")
+    print(agg.sort_values("sp").to_string())
+    print(t.groupby("reorder_method").agg(n=("ratio", "size"), rmin=("ratio", "min"), rmax=("ratio", "max"),
+                                         tmin=("reorder_time_ms", "min"), tmax=("reorder_time_ms", "max")))
 
 
 if __name__ == "__main__":
