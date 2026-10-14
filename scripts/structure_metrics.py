@@ -10,6 +10,7 @@ from multiprocessing import Pool
 
 import pandas as pd
 import spmatkit
+from fast_reuse import reuse_distance
 
 HASH = {
     "ORIGIN": None,
@@ -20,6 +21,8 @@ HASH = {
     "sporder-csg": "a609629886c6",
 }
 COLS = ["matrix", "reorder_method", "reorder_hash", *spmatkit.STRUCTURE_METRIC_COLUMNS, "compute_s", "error"]
+# reuse_distance comes from fast_reuse (same value, O(nnz log nnz) instead of near-quadratic).
+FAST_METRICS = [c for c in spmatkit.STRUCTURE_METRIC_COLUMNS if c != "reuse_distance"]
 MIN60 = "/cnic/work/lis/projects/sparse_matrix_kit/matrices/datasets/min60.txt"
 
 
@@ -29,7 +32,10 @@ def work(task):
     try:
         A = spmatkit.load_matrix(mat, load_mode="pattern").tocsr()
         perm = None if HASH[order] is None else spmatkit._load_row_perm(mat, order, HASH[order])
-        m = spmatkit.compute_structure_metrics(A, row_perm=perm)
+        if perm is not None:
+            A = spmatkit._apply_row_perm(A, perm)
+        m = spmatkit.compute_structure_metrics(A, metrics=FAST_METRICS)
+        m["reuse_distance"] = reuse_distance(A)
         m.update(matrix=mat, reorder_method=order, reorder_hash=HASH[order] or "ORIGIN",
                  compute_s=time.time() - t0, error="")
     except Exception as e:  # noqa: BLE001
