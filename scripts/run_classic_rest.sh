@@ -30,13 +30,17 @@ spmm_dims() {
   done
 }
 
-spmm_dims $TOP
+stage=${1:-all}
 
-cd $P/spmv-bench
-for m in $REST; do
-  echo "=== SpMV $m ==="
-  python scripts/compute_roi.py --matrices $MATS --methods $SPMV_KERNELS --reorder-methods $m --reorder-hash ${H[$m]}
-done
+if [[ $stage == all ]]; then
+  spmm_dims $TOP
+
+  cd $P/spmv-bench
+  for m in $REST; do
+    echo "=== SpMV $m ==="
+    python scripts/compute_roi.py --matrices $MATS --methods $SPMV_KERNELS --reorder-methods $m --reorder-hash ${H[$m]}
+  done
+fi
 
 cd $RB/scripts/e2e
 for k in cusparse-spmv dasp-f64; do

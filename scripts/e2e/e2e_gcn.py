@@ -22,7 +22,9 @@ HASH = {
     "dtc-tca": "48301ddacf3a",
     "groot-py": "94e0ab87c116",
 }
-CLASSIC_HASH = {"rcm": "31884d81e5ad", "amd": "f353269d91c6", "gp": "f9e2e631e9b8"}
+CLASSIC_HASH = {"rcm": "31884d81e5ad", "amd": "f353269d91c6", "gp": "f9e2e631e9b8",
+                "random": "345526c21e1f", "degree": "678d96f2b759", "gray": "0b78c561bad7",
+                "slashburn": "1441c75cdf28", "nd": "0f9cf5d89037"}
 
 
 def order_hashes(orders):
