@@ -22,6 +22,15 @@ HASH = {
     "dtc-tca": "48301ddacf3a",
     "groot-py": "94e0ab87c116",
 }
+CLASSIC_HASH = {"rcm": "31884d81e5ad", "amd": "f353269d91c6", "gp": "f9e2e631e9b8"}
+
+
+def order_hashes(orders):
+    """ORIGIN plus the requested orderings (default: the five paper methods)."""
+    if not orders:
+        return HASH
+    allh = {**HASH, **CLASSIC_HASH}
+    return {"ORIGIN": None, **{o: allh[o] for o in orders if o != "ORIGIN"}}
 REORDER_CSV = "/cnic/work/lis/projects/reordering-bench/results/reorder_bench.csv"
 
 
@@ -65,6 +74,7 @@ def main():
     ap.add_argument("--hidden", type=int, default=128)
     ap.add_argument("--classes", type=int, default=16)
     ap.add_argument("--out", default="e2e_gcn.csv")
+    ap.add_argument("--orders", nargs="+", default=None, help="Orderings besides ORIGIN (default: paper methods)")
     args = ap.parse_args()
 
     rb = pd.read_csv(REORDER_CSV)
@@ -85,7 +95,7 @@ def main():
             gpu_permute(ip0, ix0, torch.arange(n, device="cuda"))
             kern.prepare(A0.astype(np.float32))
             torch.cuda.synchronize()
-            for order, h in HASH.items():
+            for order, h in order_hashes(args.orders).items():
                 if order == "ORIGIN":
                     t_r = 0.0
                     perm = None

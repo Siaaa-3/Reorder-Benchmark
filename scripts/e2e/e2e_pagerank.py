@@ -12,7 +12,7 @@ import pandas as pd
 import scipy.sparse as sp
 import spmatkit
 import torch
-from e2e_gcn import HASH, REORDER_CSV, gpu_permute, sync_ms
+from e2e_gcn import REORDER_CSV, gpu_permute, order_hashes, sync_ms
 from spmv_bench.base import SpMVMethod
 
 
@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--iters", type=int, default=100)
     ap.add_argument("--damping", type=float, default=0.85)
     ap.add_argument("--out", default="e2e_pagerank.csv")
+    ap.add_argument("--orders", nargs="+", default=None, help="Orderings besides ORIGIN (default: paper methods)")
     args = ap.parse_args()
 
     rb = pd.read_csv(REORDER_CSV)
@@ -41,7 +42,7 @@ def main():
             gpu_permute(ip0, ix0, torch.arange(n, device="cuda"))
             kern.prepare(A0.astype(np.float32 if dt == torch.float32 else np.float64))
             torch.cuda.synchronize()
-            for order, h in HASH.items():
+            for order, h in order_hashes(args.orders).items():
                 if order == "ORIGIN":
                     t_r, perm = 0.0, None
                 else:
