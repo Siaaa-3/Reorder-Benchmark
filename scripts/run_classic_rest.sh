@@ -3,8 +3,8 @@
 #   1. SpMM N=32/64/256/512 for rcm/amd/gp
 #   2. SpMV for the other five classic orderings
 #   3. PageRank end-to-end for the other five
-#   4. SpMM N=32/64/256/512 for the other five
-#   5. GCN end-to-end for the other five
+#   4. GCN end-to-end for the other five
+# Other SpMM widths are measured only for the three strongest classic orderings.
 ENV=/cnic/work/lis/local/miniconda3_h200/envs/reorder-spmm-bench
 export PATH=$ENV/bin:$PATH
 P=/cnic/work/lis/projects
@@ -46,8 +46,6 @@ for k in cusparse-spmv dasp-f64; do
       --out $RB/data/classic/e2e_pagerank_classic_rest.csv
   done
 done
-
-spmm_dims $REST
 
 cd $RB/scripts/e2e
 for k in $GCN_KERNELS; do
