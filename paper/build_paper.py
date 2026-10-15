@@ -47,7 +47,7 @@ pr_da = pr[pr.kernel == "dasp-f64"].set_index("method") if "dasp-f64" in set(pr.
 cls_path = D / "classic/classic_vs_modern_n128.csv"
 CLS = pd.read_csv(cls_path) if cls_path.exists() and cls_path.stat().st_size > 10 else pd.DataFrame()
 CLASSIC_DONE = not CLS.empty and CLS[CLS.kind == "classic"].n_matrices.min() >= int(__import__("os").environ.get("CLASSIC_MIN", 250))
-TD = 6 if CLASSIC_DONE else 5
+TD = 7 if CLASSIC_DONE else 5
 CLS_N = int(CLS.n_matrices.min()) if not CLS.empty else 0
 
 N = dict(
@@ -204,9 +204,9 @@ para("1. 【作者单位全称】，北京 【邮编】", 9, indent=False, align
 
 ABS_ZH = [
     ("目的", "稀疏矩阵重排序常用于加速图形处理器上的稀疏计算，但现有工作评测口径不一且常忽略重排耗时，难以判断何时值得重排。"),
-    ("方法", "构建统一的重排序评测基准，在300个公开矩阵上以相同计时协议测量5种近期重排方法对10个稀疏矩阵乘法和矩阵向量乘法核函数的影响，引入回本调用次数与总耗时最优占比两项指标，并结合结构指标及图神经网络训练、网页排序两类应用进行分析。"),
+    ("方法", "构建统一的重排序评测基准，在300个公开矩阵上以相同计时协议测量5种近期和8种经典重排方法对10个稀疏矩阵乘法和矩阵向量乘法核函数的影响，引入回本调用次数与总耗时最优占比两项指标，并结合结构指标及图神经网络训练、网页排序两类应用进行分析。"),
     ("结果", "重排后矩阵乘法的几何平均加速比为0.98至1.18倍，矩阵向量乘法仅为0.95至1.05倍；各方法回本所需调用次数相差约3个数量级；调用不足1000次时多数情形以不重排为最优；张量核心块数的减少与加速比高度相关。"),
-    ("局限", "实验仅在一种图形处理器平台上完成，" + ("经典重排方法只比较了单一稠密列数。" if CLASSIC_DONE else "经典重排方法未纳入全部对比。")),
+    ("局限", "实验仅在一种图形处理器平台上完成，" + ("且均采用默认参数。" if CLASSIC_DONE else "经典重排方法未纳入全部对比。")),
     ("结论", "是否重排应同时考虑算子类型、调用规模和矩阵结构；轻量级重排更适合调用次数有限的场景。"),
 ]
 p = para("", BODY_PT - 1, indent=False, line=1.25)
@@ -228,9 +228,9 @@ para("1. 【Affiliation】, Beijing 【Postcode】, China", 9, indent=False, ali
 
 ABS_EN = [
     ("Objective", "Reordering the rows and columns of a sparse matrix is a widely used technique for speeding up sparse kernels on graphics processing units (GPUs). Published reordering methods, however, are evaluated on different matrix collections, with different downstream kernels and different timing rules, and the time spent on reordering itself is often left out. Practitioners therefore cannot tell whether reordering will pay off in their workload. This study quantifies both the benefit and the cost of modern reordering methods under one protocol and turns the measurements into selection guidance."),
-    ("Methods", "We build an open benchmark that connects matrix storage, reordering, kernel timing and amortization analysis through a common interface. Five recent reordering methods are applied to 300 matrices from the SuiteSparse collection. The reordered matrices are timed with six sparse matrix-dense matrix multiplication kernels at five dense widths and with four sparse matrix-vector multiplication kernels on an NVIDIA GH200 system, using the same warm-up and repetition settings. Besides speedup and win rate, we report the number of kernel calls required to recover the reordering time and the share of cases in which each ordering minimizes total time for a given number of calls. Structural metrics, a feature-based decision rule and two end-to-end applications, graph convolutional network training and PageRank, complete the analysis."),
+    ("Methods", "We build an open benchmark that connects matrix storage, reordering, kernel timing and amortization analysis through a common interface. Five recent and eight classic reordering methods are applied to 300 matrices from the SuiteSparse collection. The reordered matrices are timed with six sparse matrix-dense matrix multiplication kernels at five dense widths and with four sparse matrix-vector multiplication kernels on an NVIDIA GH200 system, using the same warm-up and repetition settings. Besides speedup and win rate, we report the number of kernel calls required to recover the reordering time and the share of cases in which each ordering minimizes total time for a given number of calls. Structural metrics, a feature-based decision rule and two end-to-end applications, graph convolutional network training and PageRank, complete the analysis."),
     ("Results", "Across 45 000 matrix-multiplication cases the geometric-mean speedup ranges from 0.98 to 1.18, and Tensor Core kernels benefit more than the vendor library. For matrix-vector multiplication the gain shrinks to 0.95 to 1.05. Methods with similar speedups differ by about three orders of magnitude in the number of calls needed to break even. When fewer than one thousand calls are made, keeping the original order is optimal in most cases, while expensive methods become the best choice only beyond about ten million calls. The reduction in the number of Tensor Core blocks shows a rank correlation of 0.69 to 0.91 with the speedup. A two-level rule based on normalized reuse distance and bandwidth separates matrices that benefit from reordering with a cross-validated accuracy of 0.87. In end-to-end training of 200 epochs only the lightweight method is roughly break-even."),
-    ("Limitations", "All measurements come from a single GPU platform, and " + ("classic orderings are compared at a single dense width only." if CLASSIC_DONE else "classic orderings are not yet included in the full comparison.")),
+    ("Limitations", "All measurements come from a single GPU platform, and " + ("every method is run with its default parameters." if CLASSIC_DONE else "classic orderings are not yet included in the full comparison.")),
     ("Conclusions", "Whether to reorder should be decided jointly by kernel type, call count and matrix structure; lightweight reordering is preferable when the number of calls is limited."),
 ]
 p = para("", BODY_PT - 1, indent=False, line=1.2)
@@ -246,7 +246,7 @@ _font(p.add_run("sparse matrix reordering; graphics processing unit; sparse matr
 INTRO = [
     "稀疏矩阵与稠密矩阵乘法（sparse matrix-dense matrix multiplication，SpMM）和稀疏矩阵与向量乘法（sparse matrix-vector multiplication，SpMV）是图神经网络、图分析和科学计算中最常调用的算子。图卷积网络（graph convolutional network，GCN）每一层都要做一次SpMM[1]，网页排序（PageRank）的每次迭代都是一次SpMV[2]。由于非零元分布不规则，这类算子在图形处理器（graphics processing unit，GPU）上普遍受访存效率限制[3-4]。近年来，以DTC-SpMM、Acc-SpMM、FlashSparse、Voltrix和DASP为代表的核函数借助张量核心（Tensor Core，TC）这一稠密矩阵乘加单元来处理稀疏计算[5-9]。它们把相邻若干行划为一个行窗口，再把窗口内的非零元压缩成小的稠密块交给TC计算，因此对非零元的排列方式格外敏感。",
     "稀疏矩阵重排序通过对行和列重新编号，把相似的行和列排到一起，从而改变非零元的分布而不改变计算结果。经典方法以减小带宽或填充为目标，如逆Cuthill-McKee（reverse Cuthill-McKee，RCM）、近似最小度（approximate minimum degree，AMD）和嵌套剖分（nested dissection，ND）[10-13]；图计算领域提出了Gorder、Rabbit Order等面向缓存局部性的方法[14-15]；面向TC的新方法则以减少稠密块数量为目标，如Acc-SpMM和DTC-SpMM自带的重排、Groot和Clusterwise[5-6,16-17]。这些工作大多只在各自选定的矩阵和核函数上报告加速，计时是否包含重排耗时、格式转换耗时也不统一，难以横向比较。已有的系统性研究主要针对中央处理器上的图分析和SpMV[18-19]，对GPU上TC核函数的重排收益、尤其是重排开销能否被摊销，还缺少大规模的统一评测。",
-    "本文的目标是回答使用者最关心的三个问题：重排后算子到底能快多少；重排本身要花多少时间、需要调用多少次算子才能回本；给定矩阵和应用场景应当如何选择。为此，本文构建了开源的重排序评测基准Reorder-Bench，把矩阵数据、重排、算子计时和摊销分析串成一条统一的流水线，并在300个公开矩阵上完成了约5.1万组算子测量。与以往工作相比，本文的创新点在于：（1）以统一口径同时度量收益和开销，并把“回本调用次数”和“总耗时最优占比”作为一等评价指标；（2）用结构指标解释加速来源，并归纳出只依赖原始矩阵特征的选型规则；（3）在GCN训练和PageRank两个真实应用中检验上述结论，公开全部数据与代码。",
+    "本文的目标是回答使用者最关心的三个问题：重排后算子到底能快多少；重排本身要花多少时间、需要调用多少次算子才能回本；给定矩阵和应用场景应当如何选择。为此，本文构建了开源的重排序评测基准Reorder-Bench，把矩阵数据、重排、算子计时和摊销分析串成一条统一的流水线，并在300个公开矩阵上完成了约9.7万组算子测量。与以往工作相比，本文的创新点在于：（1）以统一口径同时度量收益和开销，并把“回本调用次数”和“总耗时最优占比”作为一等评价指标；（2）用结构指标解释加速来源，并归纳出只依赖原始矩阵特征的选型规则；（3）在GCN训练和PageRank两个真实应用中检验上述结论，公开全部数据与代码。",
 ]
 for t in INTRO:
     para(t)
@@ -378,6 +378,42 @@ if CLASSIC_DONE:
            rows6c, "表5 经典与近期重排方法对比（SpMM，稠密列数128）", "Table 5 Classic versus recent orderings (SpMM, N=128)",
            widths=[2.0, 1.2, 2.2, 2.0, 2.0, 1.5, 2.2, 2.0])
 
+    sd = pd.read_csv(D / "classic/spmm_classic_vs_modern_by_dim.csv").pivot_table(index="method", columns="feature_dim", values="speedup_gm")
+    sv = pd.read_csv(D / "classic/spmv_classic_vs_modern_by_dim.csv").set_index("method")
+    ge = pd.concat([pd.read_csv(D / "classic/e2e_gcn_classic_summary.csv"), gcn])
+    ge = ge.groupby("method").agg(ep=("epoch_speedup_gm", gm), lo=("e2e_speedup_gm", "min"), hi=("e2e_speedup_gm", "max"),
+                                  flo=("e2e_faster_frac", "min"), fhi=("e2e_faster_frac", "max"), rt=("reorder_ms_median", "median"))
+    pe = pd.concat([pd.read_csv(D / "classic/e2e_pagerank_classic_summary.csv"), pr])
+    pe = pe[pe.kernel == "cusparse-spmv"].set_index("method")
+    top = ["rcm", "amd", "gp"]
+    rng = lambda m: f"{sd.loc[m].min():.2f}至{sd.loc[m].max():.2f}"
+    svc = sv[sv.kind == "classic"]
+    para(f"在其他稠密列数上，本文只对列数128时表现最好的RCM、AMD和图划分补测了SpMM。列数为32至512时，三者在6个核函数上的几何平均加速比分别为"
+         f"{rng('rcm')}、{rng('amd')}和{rng('gp')}倍，同条件下SpOrder-CSG为{rng('sporder-csg')}倍，Clusterwise为{rng('clusterwise-hier')}倍。"
+         f"经典方法随列数的变化不超过{max(sd.loc[m].max() - sd.loc[m].min() for m in top):.2f}倍，并与近期方法一样在列数512时略有下降，结论与列数128时一致。SpMV上（表6），经典方法的几何平均加速比为{svc.speedup_gm.min():.2f}至{svc.speedup_gm.max():.2f}倍，"
+         f"最好的AMD和RCM约为{sv.loc['rcm', 'speedup_gm']:.2f}倍，与近期方法相当，但胜率只有{sv.loc['amd', 'win_rate']*100:.0f}%和{sv.loc['rcm', 'win_rate']*100:.0f}%，"
+         f"低于SpOrder-CSG的{sv.loc['sporder-csg', 'win_rate']*100:.0f}%；ND和随机排序则分别使SpMV变为原来的{sv.loc['nd', 'speedup_gm']:.2f}和{sv.loc['random', 'speedup_gm']:.2f}倍。")
+    heavy_cl = ge.loc[["amd", "gp"]]
+    cheap = ge.loc[["degree", "gray", "random"]]
+    pcl = pe.loc[[m for m in pe.index if m in c.index and c.loc[m, "kind"] == "classic"]]
+    para(f"端到端应用中，RCM表现突出，它在60个图上的重排耗时中位数仅约{ge.loc['rcm', 'rt']:.0f} ms。GCN训练200轮时，RCM在6个核函数上的每轮加速比几何平均为{ge.loc['rcm', 'ep']:.2f}倍，"
+         f"计入全部开销后的端到端加速比为{ge.loc['rcm', 'lo']:.2f}至{ge.loc['rcm', 'hi']:.2f}倍，在{ge.loc['rcm', 'flo']*100:.0f}%至{ge.loc['rcm', 'fhi']*100:.0f}%的图上变快，"
+         f"在每个核函数上都仅次于SpOrder-CSG（{ge.loc['sporder-csg', 'lo']:.2f}至{ge.loc['sporder-csg', 'hi']:.2f}倍），优于Clusterwise（{ge.loc['clusterwise-hier', 'lo']:.2f}至{ge.loc['clusterwise-hier', 'hi']:.2f}倍）。"
+         f"AMD和图划分的每轮加速与RCM相近，但重排耗时约{heavy_cl.rt.min()/1e3:.2f}至{heavy_cl.rt.max()/1e3:.2f} s，端到端只有{heavy_cl.lo.min():.2f}至{heavy_cl.hi.max():.2f}倍；"
+         f"度数排序、Gray码和随机排序耗时极短，却使每轮训练变慢，端到端为{cheap.lo.min():.2f}至{cheap.hi.max():.2f}倍。"
+         f"PageRank迭代100次时，所有经典方法的端到端加速比都低于1（cuSPARSE上为{pcl.e2e_speedup_gm.min():.3f}至{pcl.e2e_speedup_gm.max():.2f}倍），且耗时越短的排序损失越小。"
+         f"总体而言，RCM是兼顾开销与收益的最佳经典基线，在端到端场景中可与轻量级的近期方法相比，但在单个算子上的胜率仍明显低于直接以块相似度为目标的方法。")
+    rows6e = []
+    for m in c.index:
+        rows6e.append([zh[m], "经典" if c.loc[m, "kind"] == "classic" else "近期", f"{sv.loc[m, 'speedup_gm']:.3f}", f"{sv.loc[m, 'win_rate']*100:.1f}",
+                       f"{ge.loc[m, 'ep']:.3f}", f"{ge.loc[m, 'lo']:.3f}～{ge.loc[m, 'hi']:.3f}", f"{ge.loc[m, 'flo']*100:.0f}～{ge.loc[m, 'fhi']*100:.0f}",
+                       f"{pe.loc[m, 'e2e_speedup_gm']:.3f}"])
+    table3(["方法\nMethod", "类别\nType", "SpMV加速比/倍\nSpMV speedup", "SpMV胜率/%\nSpMV win rate/%", "GCN每轮加速比/倍\nPer-epoch speedup",
+            "GCN端到端加速比/倍\nGCN end-to-end", "GCN变快图占比/%\nGraphs faster/%", "PageRank端到端/倍\nPageRank end-to-end"],
+           rows6e, "表6 经典与近期重排方法在SpMV和端到端应用中的表现", "Table 6 Classic versus recent orderings on SpMV and end-to-end applications",
+           widths=[2.0, 1.1, 1.9, 1.8, 2.0, 2.6, 2.0, 2.0],
+           note="注：SpMV为300个矩阵、4个核函数的几何平均；GCN训练200轮，范围为6个核函数间的最小与最大值；PageRank迭代100次，使用cuSPARSE。")
+
 # ---------------------------------------------------------------- 4 discussion
 dt = pd.read_csv(D / "selection/decision_table.csv").set_index("leaf")
 heading("4 选型规则与建议")
@@ -399,11 +435,11 @@ table3(["区域\nRegion", "判定条件（归一化）\nRule (normalized)", "矩
 heading("4.2 对不同使用者的建议")
 para("（1）对应用开发者：先估计同一矩阵会被调用多少次。若只有几百次（如一次性求解、少量训练轮次），默认不重排；若在1万至100万次之间（如多轮训练、长时间迭代），优先选用SpOrder-CSG或Clusterwise这类亚秒级方法；只有在矩阵结构固定、需调用千万次以上（如线上推理服务反复使用同一张图）时，才值得使用ACC等重型方法，并应把置换结果缓存复用。（2）对核函数与库开发者：TC块数和窗口列数是比带宽更直接的优化目标，可以在库中把它们作为是否触发重排的快速判据，必要时内置轻量重排。（3）对重排方法研究者：评测时应同时报告重排耗时和回本次数，并说明是否计入预处理和格式转换；在GPU上并行化重排过程（如SpOrder-CSG）是缩短回本周期最有效的手段。")
 heading("4.3 局限性")
-para("本文实验只在一种GPU平台上完成，其他架构上的绝对数值可能不同，但“收益幅度有限而开销差别巨大”这一结论主要来自数量级差异，预计具有一定普适性。被测方法均使用默认参数，针对单个矩阵调参可能带来更高收益，但也会进一步增加开销。" + ("经典方法只测量了稠密列数为128的SpMM，未覆盖SpMV和端到端应用。" if CLASSIC_DONE else "经典重排方法的接口已经实现并完成了耗时验证，全量对比数据将随基准一同发布。"))
+para("本文实验只在一种GPU平台上完成，其他架构上的绝对数值可能不同，但“收益幅度有限而开销差别巨大”这一结论主要来自数量级差异，预计具有一定普适性。被测方法均使用默认参数，针对单个矩阵调参可能带来更高收益，但也会进一步增加开销。" + ("经典方法在其他稠密列数上只测量了RCM、AMD和图划分3种，其余5种在列数128时已普遍慢于原始顺序。" if CLASSIC_DONE else "经典重排方法的接口已经实现并完成了耗时验证，全量对比数据将随基准一同发布。"))
 
 # ---------------------------------------------------------------- 5 conclusion
 heading("5 结论与展望")
-para("本文构建了统一的稀疏矩阵重排序评测基准，在300个矩阵、10个GPU核函数和两类应用上系统评估了5种近期重排方法。结果表明：重排能使TC核函数上的SpMM平均快约10%至18%，但对SpMV的作用很小；各方法回本所需调用次数相差约3个数量级，调用次数有限时不重排往往最优；TC块数的减少是加速的主要来源，并可据此在重排前预判收益。未来工作包括：在更多GPU架构和中央处理器平台上扩展测量；把经典方法和更多新方法纳入全量对比；探索在核函数内部融合轻量重排，以及根据矩阵特征和调用规模自动选择排序的机制。")
+para("本文构建了统一的稀疏矩阵重排序评测基准，在300个矩阵、10个GPU核函数和两类应用上系统评估了5种近期和8种经典重排方法。结果表明：重排能使TC核函数上的SpMM平均快约10%至18%，但对SpMV的作用很小；各方法回本所需调用次数相差约3个数量级，调用次数有限时不重排往往最优；TC块数的减少是加速的主要来源，并可据此在重排前预判收益；经典方法中RCM综合表现最好、在端到端场景中具有竞争力，但稳定性不及以块相似度为目标的轻量方法。未来工作包括：在更多GPU架构和中央处理器平台上扩展测量；纳入更多新提出的重排方法；探索在核函数内部融合轻量重排，以及根据矩阵特征和调用规模自动选择排序的机制。")
 
 heading("利益冲突声明")
 para("SpOrder-CSG由作者团队开发，本文对其与其他方法采用相同的评测流程和默认参数，未做针对性调优。")

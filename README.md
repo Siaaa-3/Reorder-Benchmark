@@ -10,7 +10,7 @@
 |---|---|
 | 矩阵集 | min60：SuiteSparse 300 个矩阵（`data/datasets/min60.txt`）；GCN/PageRank 端到端用其中 60 个图（`graph_set.txt`） |
 | 重排方法（论文主表） | acc `5c9e3da11c1e`、dtc-tca `48301ddacf3a`、groot-py `94e0ab87c116`、clusterwise-hier `d4e368685f0d`、sporder-csg `a609629886c6`；基线 ORIGIN |
-| 经典方法 | RCM/AMD/degree/gray/slashburn/nd/gp/random：min60 重排与 SpMM（N=128）补跑中，见第 3 节 |
+| 经典方法 | RCM/AMD/degree/gray/slashburn/nd/gp/random：min60 上 SpMM（N=128）、SpMV、GCN/PageRank 端到端全部完成；RCM/AMD/GP 另测 N=32/64/256/512，见 `data/classic/` |
 | SpMM kernel | cusparse-spmm, acc-spmm, acc-spmm-balance, dtc-spmm, flashsparse, voltrix；dense 宽度 32/64/128/256/512；warmup 30，计时 100 次 |
 | SpMV kernel | cusparse-spmv(默认/alg1/alg2), dasp-f64；TileSpMV 在 Hopper 上不稳定未纳入 |
 | 加速比 | ORIGIN 时间 / 重排后时间（同 kernel、同宽度） |
@@ -90,7 +90,7 @@
 | PageRank 端到端（cusparse-spmv / dasp-f64） | 已完成 | `e2e/e2e_pagerank*.csv`；DASP 输出为内部行序，脚本已用 `order_rid` 还原后重跑（旧结果见 `e2e/e2e_pagerank_dasp_unpermuted_bug.csv`） |
 | 测量稳定性（30 矩阵 × 5 次） | 已完成 | `stability/`；SpMM CV 中位数 0.2%–0.7%，SpMV 约 2% |
 | 参数敏感性 | 已出图 | `paper/figures/fig8_sensitivity.*`（csg 24 组 × 300 矩阵；dtc-tca/groot 为单矩阵 DD 扫描）；acc / clusterwise 未扫描 |
-| 经典基线（random/degree/rcm/gray/amd/gp/slashburn/nd） | 进行中 | 重排保存：`reordering-bench/scripts/run_bench.py --dataset min60 ... --mode save`（`logs/classic_reorder.log`）；SpMM（N=128，6 kernel）随就绪矩阵补跑：`scripts/run_classic_spmm.sh`（`logs/classic_spmm.log`）。已修复两处导致“很慢”的问题：子进程超时封装的管道死锁（reordering-bench `2eba072`）、SparseBase RCM 的奇数阶非法置换与非对称输入下的二次复杂度（`e7c2d36`） |
+| 经典基线（random/degree/rcm/gray/amd/gp/slashburn/nd） | 已完成 | SpMV、端到端与其他稠密列数：`scripts/run_classic_extra.sh`、`scripts/run_classic_rest.sh`，汇总 `scripts/collect_classic.py` → `data/classic/`。重排保存：`reordering-bench/scripts/run_bench.py --dataset min60 ... --mode save`（`logs/classic_reorder.log`）；SpMM（N=128，6 kernel）随就绪矩阵补跑：`scripts/run_classic_spmm.sh`（`logs/classic_spmm.log`）。已修复两处导致“很慢”的问题：子进程超时封装的管道死锁（reordering-bench `2eba072`）、SparseBase RCM 的奇数阶非法置换与非对称输入下的二次复杂度（`e7c2d36`） |
 | 第二硬件平台 | 未做 | 在新 GPU 上重跑 backfill 脚本 |
 
 注：在新机器上跑 GPU 项目时，换平台后需同时重跑 ORIGIN 基线，不可与本目录的 GH200 数据混用。
