@@ -363,7 +363,11 @@ if CLASSIC_DONE:
          f"同等量级耗时的SpOrder-CSG和Clusterwise分别为{c.loc['sporder-csg', 'speedup_gm_tc']:.2f}和{c.loc['clusterwise-hier', 'speedup_gm_tc']:.2f}倍，"
          f"而耗时高出约3个数量级的ACC为{c.loc['acc', 'speedup_gm_tc']:.2f}倍。"
          f"调用1万次内能回本的情形占比，经典方法最高为{cl.paid_off_within_1e4.max()*100:.0f}%（{zh[cl.paid_off_within_1e4.idxmax()]}），"
-         f"SpOrder-CSG为{c.loc['sporder-csg', 'paid_off_within_1e4']*100:.0f}%。")
+         f"SpOrder-CSG为{c.loc['sporder-csg', 'paid_off_within_1e4']*100:.0f}%。"
+         f"差别主要体现在稳定性上：{zh[best]}在{cl.loc[best, 'win_rate']*100:.0f}%的情形下获得加速、{cl.loc[best, 'loss_rate_5pct']*100:.0f}%的情形下变慢超过5%，"
+         f"SpOrder-CSG和Clusterwise的对应比例分别为{c.loc['sporder-csg', 'win_rate']*100:.0f}%/{c.loc['sporder-csg', 'loss_rate_5pct']*100:.0f}%"
+         f"和{c.loc['clusterwise-hier', 'win_rate']*100:.0f}%/{c.loc['clusterwise-hier', 'loss_rate_5pct']*100:.0f}%。"
+         f"可见以带宽为目标的经典排序能部分改善TC块结构，但不如直接以块相似度为目标的方法稳健。")
     rows6c = []
     for m, r in c.iterrows():
         rows6c.append([zh[m], "经典" if r.kind == "classic" else "近期", f"{r.reorder_ms_median/1e3:.3f}" if r.reorder_ms_median < 1e4 else f"{r.reorder_ms_median/1e3:.0f}",

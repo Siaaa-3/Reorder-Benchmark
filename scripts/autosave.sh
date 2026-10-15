@@ -8,7 +8,7 @@ INTERVAL=${1:-1800}
 export GIT_TERMINAL_PROMPT=0
 
 save() {
-  git add data scripts README.md logs/collect.log logs/origin32_fix.log logs/backfill.log 2>/dev/null
+  git add data scripts README.md 2>/dev/null
   if ! git diff --cached --quiet; then
     git commit -q -m "autosave $(date '+%F %T')" && echo "$(date +%T) committed"
   fi

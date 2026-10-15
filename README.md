@@ -78,7 +78,7 @@
 ## 3. 补充实验状态与 TODO
 
 已完成（2026-10-15）：SpMM（300 矩阵 × 5 方法 × 6 kernel × 5 宽度 = 45000 组）与 SpMV（300 × 5 × 4 = 6000 组）全部 100% 覆盖，见 `spmm_coverage.csv` / `spmv_coverage.csv`。
-其中 65 个矩阵的 ORIGIN dim=32（acc-spmm/dtc-spmm/flashsparse/voltrix）原为 warmup=1/iterations=1 的冒烟记录，已用 `--mode force` 按正式口径重跑（`logs/origin32_fix.log`）；SpMV 中 sporder-csg 已按论文 hash `a609629886c6` 全量重跑（旧 hash d19e/dc54 结果不参与汇总）。
+其中 65 个矩阵的 ORIGIN dim=32（acc-spmm/dtc-spmm/flashsparse/voltrix）原为 warmup=1/iterations=1 的冒烟记录，已用 `--mode force` 按正式口径重跑；SpMV 中 sporder-csg 已按论文 hash `a609629886c6` 全量重跑（旧 hash d19e/dc54 结果不参与汇总）。
 
 其余补充实验状态（2026-10-15 更新）：
 
@@ -87,7 +87,7 @@
 | 结构指标全量（min60 × ORIGIN+5 方法） | 已完成，1800 行 0 错误 | `structure/structure_metrics_min60.csv`；`reuse_distance` 改用 Fenwick 树实现（`scripts/fast_reuse.py`，与 spmatkit 原实现数值一致） |
 | 选型规则 | 已完成 | `selection/feature_auc.csv`、`tree_cv.csv`、`tree_rules.txt`、`decision_table.csv`（`scripts/selection_rules.py`） |
 | GCN 端到端（6 kernel × 6 排序 × 60 图） | 已完成 | `e2e/e2e_gcn_*.csv`；低精度 TC kernel 在不同排序下 final_loss 最多相差约 7%（累加顺序变化），非错误 |
-| PageRank 端到端（cusparse-spmv / dasp-f64） | 已完成 | `e2e/e2e_pagerank*.csv`；DASP 输出为内部行序，脚本已用 `order_rid` 还原后重跑（旧结果见 `logs/e2e_pagerank_dasp_unpermuted_bug.csv`） |
+| PageRank 端到端（cusparse-spmv / dasp-f64） | 已完成 | `e2e/e2e_pagerank*.csv`；DASP 输出为内部行序，脚本已用 `order_rid` 还原后重跑（旧结果见 `e2e/e2e_pagerank_dasp_unpermuted_bug.csv`） |
 | 测量稳定性（30 矩阵 × 5 次） | 已完成 | `stability/`；SpMM CV 中位数 0.2%–0.7%，SpMV 约 2% |
 | 参数敏感性 | 已出图 | `paper/figures/fig8_sensitivity.*`（csg 24 组 × 300 矩阵；dtc-tca/groot 为单矩阵 DD 扫描）；acc / clusterwise 未扫描 |
 | 经典基线（random/degree/rcm/gray/amd/gp/slashburn/nd） | 进行中 | 重排保存：`reordering-bench/scripts/run_bench.py --dataset min60 ... --mode save`（`logs/classic_reorder.log`）；SpMM（N=128，6 kernel）随就绪矩阵补跑：`scripts/run_classic_spmm.sh`（`logs/classic_spmm.log`）。已修复两处导致“很慢”的问题：子进程超时封装的管道死锁（reordering-bench `2eba072`）、SparseBase RCM 的奇数阶非法置换与非对称输入下的二次复杂度（`e7c2d36`） |

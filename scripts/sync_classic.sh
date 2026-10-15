@@ -10,7 +10,7 @@ sync_once() {
   (cd $RB/scripts && python collect_classic.py)
   git -C $P/reordering-bench add results/reorder_bench.csv native/sparsebase_core/sparsebase_build
   git -C $P/spmm-bench add results/spmm_bench.csv
-  git -C $RB add data/classic logs/classic_reorder.log logs/classic_spmm.log
+  git -C $RB add data/classic
   for r in $P/reordering-bench $P/spmm-bench $RB; do
     if ! git -C $r diff --cached --quiet; then
       git -C $r commit -qm "classic orderings: results sync $(date '+%F %T')"
